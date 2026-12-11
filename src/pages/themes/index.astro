@@ -1,0 +1,161 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import '../../styles/theme-collection.css';
+import { themeCollection } from '../../data/theme-collection.js';
+
+export const prerender = true;
+
+const title = 'Company Store Theme Collection | Swishtag';
+const description = '22 Shopify themes for company stores, pop-up shops and B2B storefronts, each designed around one industry, with a live preview.';
+const canonical = 'https://swishtag.com/themes/';
+const robots = 'noindex, nofollow';
+const themes = themeCollection.themes;
+const featured = themes.filter((theme) => theme.featured);
+
+const arrow = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>';
+---
+
+<BaseLayout title={title} description={description} canonical={canonical} robots={robots} pageName="Company Store Theme Collection" noSchema>
+  <main class="theme-collection">
+    <section class="theme-hero">
+      <div class="page-shell">
+        <p class="eyebrow">Theme collection · {themeCollection.updated}</p>
+        <h1>Swishtag Company Store Theme Collection</h1>
+        <p class="theme-lede">22 Shopify themes for company stores, pop-up shops and B2B storefronts, each designed around one industry. Every theme is generic and reusable: your client’s brand replaces the “Your Brand” placeholder, the store is configured in the Shopify editor, and each one comes as an upload-ready package with a sample product import file. This page presents the full collection in featured order, with a live preview for each.</p>
+        <div class="theme-actions">
+          <a class="btn btn--primary" href="#top-picks">See the featured themes</a>
+          <a class="btn btn--secondary" href="#all-themes">Browse all 22</a>
+        </div>
+        <ul class="theme-stats">
+          <li><strong>22</strong><span>Store themes</span></li>
+          <li><strong>22</strong><span>Industries covered</span></li>
+          <li><strong>22</strong><span>Upload-ready packages</span></li>
+          <li><strong>2</strong><span>Layouts tuned: desktop and mobile</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="theme-block" id="industries">
+      <div class="page-shell">
+        <p class="eyebrow">Industries covered</p>
+        <h2>One theme for each of 22 industries</h2>
+        <ol class="theme-industries">
+          {themes.map((theme) => (
+            <li>
+              <a href={`#theme-${theme.slug}`}>
+                <span>{theme.rank}</span>
+                <b>{theme.industry}</b>
+                <small>{theme.name}</small>
+              </a>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <section class="theme-block" id="top-picks">
+      <div class="page-shell">
+        <p class="eyebrow">Featured</p>
+        <h2>Featured themes</h2>
+        <p class="theme-sub">Five themes to start with: each one has its own look, a store-first header and sections built around real products. Open any preview to click through the full store.</p>
+        {featured.map((theme) => (
+          <article class="theme-pick" id={`pick-${theme.slug}`}>
+            <div class="theme-shot">
+              <div class="theme-frame">
+                <div class="theme-frame__bar" aria-hidden="true"><i></i><i></i><i></i><span>Your Brand · live store preview</span></div>
+                <img src={`/themes/img/${theme.slug}-xl.webp`} width="1440" height="900" alt={`${theme.name} store home page on desktop`} loading="lazy" decoding="async" />
+              </div>
+              <div class="theme-phone">
+                <img src={`/themes/img/${theme.slug}-mxl.webp`} width="390" height="844" alt={`${theme.name} store home page on a phone`} loading="lazy" decoding="async" />
+              </div>
+            </div>
+            <div>
+              <p class="theme-kicker">{theme.featured.label}</p>
+              <h3>{theme.name}</h3>
+              <p class="theme-badge">{theme.industry}</p>
+              <p class="theme-built"><b>Built for:</b> {theme.builtFor}</p>
+              <p class="theme-pitch">{theme.featured.pitch}</p>
+              <ul class="theme-points">
+                {theme.featured.points.map((point) => <li>{point}</li>)}
+              </ul>
+              <a class="btn btn--primary" href={`/themes/${theme.slug}/`} target="_blank" rel="noopener noreferrer">
+                View live preview
+                <span class="theme-sr"> of {theme.name}. Opens in a new tab.</span>
+                <Fragment set:html={arrow} />
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="theme-block" id="all-themes">
+      <div class="page-shell">
+        <p class="eyebrow">Full collection</p>
+        <h2>All 22 themes</h2>
+        <p class="theme-sub">The full collection in featured order. Each card shows the desktop home page with a phone view, the industry and a link to the live store.</p>
+        <ol class="theme-jump" aria-label="Jump to a theme">
+          {themes.map((theme) => (
+            <li><a href={`#theme-${theme.slug}`}><span>{theme.rank}</span>{theme.name}</a></li>
+          ))}
+        </ol>
+        {themes.map((theme) => (
+          <article class="theme-card" id={`theme-${theme.slug}`}>
+            <div class="theme-shot">
+              <div class="theme-frame">
+                <div class="theme-frame__bar" aria-hidden="true"><i></i><i></i><i></i></div>
+                <img src={`/themes/img/${theme.slug}-d.webp`} width="960" height="600" alt={`${theme.name} home page on desktop`} loading="lazy" decoding="async" />
+              </div>
+              <div class="theme-phone">
+                <img src={`/themes/img/${theme.slug}-m.webp`} width="234" height="506" alt={`${theme.name} home page on a phone`} loading="lazy" decoding="async" />
+              </div>
+            </div>
+            <div>
+              <p class="theme-kicker">{theme.rank}</p>
+              <h3>{theme.name} <small>#{theme.code}</small></h3>
+              <p class="theme-badge">{theme.industry}</p>
+              <p class="theme-built"><b>Built for:</b> {theme.builtFor}</p>
+              <p>{theme.description}</p>
+              <a class="btn btn--secondary" href={`/themes/${theme.slug}/`} target="_blank" rel="noopener noreferrer">
+                View live preview
+                <span class="theme-sr"> of {theme.name}. Opens in a new tab.</span>
+                <Fragment set:html={arrow} />
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="theme-block" id="compare">
+      <div class="page-shell">
+        <p class="eyebrow">At a glance</p>
+        <h2>Comparison table</h2>
+        <p class="theme-sub">Theme, industry, who it serves and preview link in one view.</p>
+        <div class="theme-table-wrap">
+          <table class="theme-table">
+            <thead>
+              <tr>
+                <th scope="col">No.</th>
+                <th scope="col">Theme</th>
+                <th scope="col">Industry and who it serves</th>
+                <th scope="col">Live preview</th>
+              </tr>
+            </thead>
+            <tbody>
+              {themes.map((theme) => (
+                <tr>
+                  <td>{theme.rank}</td>
+                  <td>{theme.name} <small>#{theme.code}</small></td>
+                  <td>{theme.industry}. Built for: {theme.builtFor}</td>
+                  <td><a href={`/themes/${theme.slug}/`} target="_blank" rel="noopener noreferrer">Open {theme.name} preview</a></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p class="theme-note">Swishtag Company Store Theme Collection · {themeCollection.updated}. Previews use sample products and imagery; brand names and content are replaced per client.</p>
+      </div>
+    </section>
+  </main>
+</BaseLayout>

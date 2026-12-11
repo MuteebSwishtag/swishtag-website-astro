@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="assets/fonts.css">
 <link rel="stylesheet" href="assets/theme.css">
 </head>
-<body>
+<body><div id="swishtag-demo-bar" role="note" style="position:sticky;top:0;z-index:2147483646;display:flex !important;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;box-sizing:border-box;width:100%;margin:0;padding:10px 16px;background:#202124;color:#fff;font-family:'Plus Jakarta Sans',Arial,sans-serif;font-size:14px;font-weight:650;line-height:1.35;text-align:center"><strong style="font-weight:800">Demo theme by Swishtag.</strong><span>This is not a real store.</span><a href="/themes/" style="color:#c2ff02;font-weight:800;text-decoration:underline">All theme previews</a></div>
 <a class="skip" href="#main">Skip to content</a>
 <div class="util" role="region" aria-label="Announcements"><div class="wrap"><p class="util__msg" style="margin:0"><b>Net-30</b> <span class="announce__msg">terms for approved clinics · Order by 3 pm ET for same-day shipping</span></p><nav class="util__links" aria-label="Utility"><a href="locator.html">Find a distributor</a><a href="procurement.html">Institutional sales</a><a href="tel:+18005550199">1-800-555-0199</a><a href="portal.html">Track an order</a></nav></div></div>
 <header class="hdr" id="hdr">
@@ -46,7 +46,7 @@
 <section class="phero"><div class="wrap"><ol class="crumbs"><li><a href="index.html">Home</a></li><li aria-current="page">Request a quote</li></ol><div class="phero__grid"><div><p class="eyebrow">Contract sales</p><h1 class="h1">Request a quote</h1><p class="lead" style="margin:0">Contract sales for multi-site practices, hospitals, schools and agencies. Send your item list or bid specs and we respond within one business day.</p></div><div><div class="kpis" style="grid-template-columns:1fr 1fr"><div class="kpi"><b>&lt;24h</b><span>quote turnaround</span></div><div class="kpi"><b>11%</b><span>avg. contract savings</span></div></div></div></div></div></section>
 <div class="wrap two-col">
 <div class="card">
-<form class="form" action="#" data-quote-form>
+<form class="form" data-quote-form onsubmit="return false" data-demo-disabled="true">
 <h2 class="h3">Line items</h2>
 <div style="overflow:auto"><table class="qo"><thead><tr><th scope="col">SKU or description</th><th scope="col" style="width:110px">Qty</th><th scope="col" style="width:150px">Unit</th><th scope="col"><span class="sr">Remove</span></th></tr></thead><tbody data-quote-lines></tbody></table></div>
 <div><button class="btn btn--ghost btn--sm" type="button" data-quote-add>+ Add line</button></div>
@@ -54,16 +54,16 @@
 <div class="field"><label for="q-org">Organization <span class="req">*</span></label><input id="q-org" name="q-org" type="text" required autocomplete="organization"></div>
 <div class="field"><label for="q-type">Organization type</label><select id="q-type" name="q-type"><option>Hospital / IDN</option><option>Clinic / physician group</option><option>School / university</option><option>EMS / government</option><option>Long-term care</option></select></div>
 <div class="field"><label for="q-name">Your name <span class="req">*</span></label><input id="q-name" name="q-name" type="text" required autocomplete="name"></div>
-<div class="field"><label for="q-email">Email <span class="req">*</span></label><input id="q-email" name="q-email" type="email" required autocomplete="email"></div>
+<div class="field"><label for="q-email">Email <span class="req">*</span></label><input id="q-email" name="q-email" type="text" autocomplete="off" disabled aria-disabled="true"></div>
 <div class="field"><label for="q-sites">Ship-to locations</label><input id="q-sites" name="q-sites" type="number" min="1" value="1"></div>
 <div class="field"><label for="q-date">Needed by</label><input id="q-date" name="q-date" type="date" ></div>
 <div class="field"><label for="q-term">Contract term</label><select id="q-term" name="q-term"><option>One-time purchase</option><option>12-month pricing agreement</option><option>24-month agreement</option><option>Bid / RFP response</option></select></div>
 <div class="field"><label for="q-bid">Bid or RFP number</label><input id="q-bid" name="q-bid" type="text" placeholder="Optional"></div>
 <div class="field field--full"><label class="drop" for="q-file"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg><br><b>Attach item list, formulary or bid specs</b><br><small>XLSX, CSV or PDF</small><input id="q-file" type="file" accept=".csv,.xlsx,.pdf"></label></div>
-<div class="field field--full"><label for="q-notes">Notes</label><textarea id="q-notes" placeholder="Substitution rules, delivery windows, GPO contract numbers…"></textarea></div>
+<div class="field field--full"><label for="q-notes">Notes</label><textarea id="q-notes" placeholder="Substitution rules, delivery windows, GPO contract numbers…" disabled aria-disabled="true"></textarea></div>
 </div>
-<button class="btn" type="submit">Send quote request</button>
-</form>
+<button class="btn" type="submit" disabled aria-disabled="true">Send quote request</button>
+<p class="swishtag-demo-note" style="margin:8px 0 0;font:600 12px/1.4 'Plus Jakarta Sans',Arial,sans-serif;color:#686b70">Demo only. This form does not send anything.</p></form>
 <div class="success notice notice--ok" data-success tabindex="-1"><h2 class="h3">Quote request sent</h2><p style="margin:0">Reference <b class="mono">RFQ-2026-1187</b>. A contract specialist will reply within one business day.</p></div>
 </div>
 <aside class="aside">
@@ -74,7 +74,7 @@
 <footer class="ftr">
 <div class="wrap ftr__top">
 <div><a class="logo" href="index.html"><span class="logo__mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z" fill="#c6ef5a"/></svg></span><span>Corvana<small>Clinical Supply</small></span></a><p style="margin:1rem 0 0;max-width:30ch">Contract medical supply for clinics, hospitals, schools and EMS. A fictional demo brand for the Aseptic theme.</p>
-<form class="ftr__news" action="#" data-toast="Thanks — you're on the clinical updates list."><label class="sr" for="fn">Email</label><input id="fn" type="email" placeholder="Recall &amp; price-change alerts" required><button class="btn btn--lime btn--sm" type="submit">Subscribe</button></form></div>
+<form class="ftr__news" data-toast="Thanks — you're on the clinical updates list." onsubmit="return false" data-demo-disabled="true"><label class="sr" for="fn">Email</label><input id="fn" type="text" placeholder="Recall &amp; price-change alerts" disabled aria-disabled="true"><button class="btn btn--lime btn--sm" type="submit" disabled aria-disabled="true">Subscribe</button><p class="swishtag-demo-note" style="margin:8px 0 0;font:600 12px/1.4 'Plus Jakarta Sans',Arial,sans-serif;color:#686b70">Demo only. This form does not send anything.</p></form></div>
 <div><h3>Shop</h3><ul><li><a href="collection.html?cat=gloves-ppe">Gloves &amp; PPE</a></li><li><a href="collection.html?cat=wound-care">Wound Care</a></li><li><a href="collection.html?cat=diagnostics">Diagnostics</a></li><li><a href="collection.html?cat=instruments">Instruments</a></li><li><a href="collection.html?cat=mobility">Mobility</a></li><li><a href="collection.html?cat=clinic-furniture">Clinic Furniture</a></li></ul></div>
 <div><h3>Trade</h3><ul><li><a href="trade-application.html">Open a clinic account</a></li><li><a href="portal.html">B2B portal sign-in</a></li><li><a href="quick-order.html">Quick order by SKU</a></li><li><a href="kits.html">Par-level &amp; reorder kits</a></li><li><a href="quote.html">Request a quote</a></li></ul></div>
 <div><h3>Institutions</h3><ul><li><a href="procurement.html">Hospitals &amp; IDNs</a></li><li><a href="procurement.html#segments">Schools &amp; universities</a></li><li><a href="procurement.html#segments">EMS &amp; government</a></li><li><a href="quote.html">Contract sales</a></li><li><a href="locator.html">Distributor locator</a></li></ul></div>

@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="assets/fonts.css">
 <link rel="stylesheet" href="assets/theme.css">
 </head>
-<body>
+<body><div id="swishtag-demo-bar" role="note" style="position:sticky;top:0;z-index:2147483646;display:flex !important;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;box-sizing:border-box;width:100%;margin:0;padding:10px 16px;background:#202124;color:#fff;font-family:'Plus Jakarta Sans',Arial,sans-serif;font-size:14px;font-weight:650;line-height:1.35;text-align:center"><strong style="font-weight:800">Demo theme by Swishtag.</strong><span>This is not a real store.</span><a href="/themes/" style="color:#c2ff02;font-weight:800;text-decoration:underline">All theme previews</a></div>
 <a class="skip" href="#main">Skip to content</a>
 <div class="util" role="region" aria-label="Announcements"><div class="wrap"><p class="util__msg" style="margin:0"><b>Net-30</b> <span class="announce__msg">terms for approved clinics · Order by 3 pm ET for same-day shipping</span></p><nav class="util__links" aria-label="Utility"><a href="locator.html">Find a distributor</a><a href="procurement.html">Institutional sales</a><a href="tel:+18005550199">1-800-555-0199</a><a href="portal.html">Track an order</a></nav></div></div>
 <header class="hdr" id="hdr">
@@ -47,15 +47,15 @@
 <div class="wrap two-col">
 <div class="card">
 <ol class="steps" data-steps><li aria-current="step">Practice</li><li>License &amp; NPI</li><li>Tax &amp; billing</li><li>Review</li></ol>
-<form class="form" action="#" data-wizard novalidate>
+<form class="form" data-wizard novalidate onsubmit="return false" data-demo-disabled="true">
 <fieldset class="fstep" data-step-i="0" style="border:0;padding:0;margin:0"><legend class="h3">Tell us about your organization</legend>
 <div class="field field--full"><span style="font-weight:600;font-size:.86rem">Account type <span class="req">*</span></span><div class="radios" role="radiogroup" aria-label="Account type"><label><input type="radio" name="account_type" value="Physician practice" checked><span>Physician practice<small>Primary care, specialty, urgent care</small></span></label><label><input type="radio" name="account_type" value="Hospital / IDN"><span>Hospital / IDN<small>Acute care, surgery centers</small></span></label><label><input type="radio" name="account_type" value="Dental or oral surgery"><span>Dental or oral surgery<small>General &amp; specialty dental</small></span></label><label><input type="radio" name="account_type" value="Long-term care"><span>Long-term care<small>SNF, assisted living, home health</small></span></label><label><input type="radio" name="account_type" value="School or university"><span>School or university<small>Nurse office, athletics, labs</small></span></label><label><input type="radio" name="account_type" value="EMS / fire / government"><span>EMS / fire / government<small>Agencies and municipalities</small></span></label><label><input type="radio" name="account_type" value="Pharmacy"><span>Pharmacy<small>Retail and specialty pharmacy</small></span></label><label><input type="radio" name="account_type" value="Reseller / distributor"><span>Reseller / distributor<small>Resale certificate required</small></span></label></div></div>
 <div class="form-grid" style="margin-top:1rem">
 <div class="field field--full"><label for="ta-name">Practice or organization name <span class="req">*</span></label><input id="ta-name" name="ta-name" type="text" required autocomplete="organization"></div>
 <div class="field"><label for="ta-contact">Primary contact <span class="req">*</span></label><input id="ta-contact" name="ta-contact" type="text" required autocomplete="name"></div>
 <div class="field"><label for="ta-role">Role</label><select id="ta-role" name="ta-role"><option>Practice manager</option><option>Physician / owner</option><option>Purchasing / materials</option><option>Nurse / clinical lead</option><option>Accounts payable</option></select></div>
-<div class="field"><label for="ta-email">Work email <span class="req">*</span></label><input id="ta-email" name="ta-email" type="email" required autocomplete="email"></div>
-<div class="field"><label for="ta-phone">Phone <span class="req">*</span></label><input id="ta-phone" name="ta-phone" type="tel" required autocomplete="tel"></div>
+<div class="field"><label for="ta-email">Work email <span class="req">*</span></label><input id="ta-email" name="ta-email" type="text" autocomplete="off" disabled aria-disabled="true"></div>
+<div class="field"><label for="ta-phone">Phone <span class="req">*</span></label><input id="ta-phone" name="ta-phone" type="text" autocomplete="off" disabled aria-disabled="true"></div>
 <div class="field"><label for="ta-loc">Number of locations</label><select id="ta-loc" name="ta-loc"><option>1</option><option>2–5</option><option>6–20</option><option>21+</option></select></div>
 <div class="field"><label for="ta-spend">Est. monthly supply spend</label><select id="ta-spend" name="ta-spend"><option>Under $1,000</option><option>$1,000–$5,000</option><option>$5,000–$25,000</option><option>$25,000+</option></select></div>
 </div></fieldset>
@@ -75,15 +75,15 @@
 <div class="field"><label for="ta-ein">EIN / Tax ID <span class="req">*</span></label><input id="ta-ein" name="ta-ein" type="text" required placeholder="12-3456789"></div>
 <div class="field"><label for="ta-terms">Payment preference</label><select id="ta-terms" name="ta-terms"><option>Net-30 invoice (credit review)</option><option>Credit card / P-card</option><option>ACH on order</option></select></div>
 <div class="field field--full"><label for="ta-addr">Billing address <span class="req">*</span></label><input id="ta-addr" name="ta-addr" type="text" required autocomplete="street-address"></div>
-<div class="field"><label for="ta-ap">AP email for invoices</label><input id="ta-ap" name="ta-ap" type="email" ></div>
+<div class="field"><label for="ta-ap">AP email for invoices</label><input id="ta-ap" name="ta-ap" type="text"  disabled aria-disabled="true"></div>
 <div class="field"><label for="ta-po">PO required on orders?</label><select id="ta-po" name="ta-po"><option>No</option><option>Yes</option></select></div>
 </div></fieldset>
 <fieldset class="fstep" data-step-i="3" hidden style="border:0;padding:0;margin:0"><legend class="h3">Review &amp; submit</legend>
 <div class="notice" data-review>Check your details, then submit.</div>
 <label style="display:flex;gap:.6rem;align-items:flex-start;margin-top:1rem;font-size:.9rem"><input type="checkbox" required data-agree style="margin-top:.25rem;accent-color:var(--pine)"> I certify the information is accurate and agree to the trade terms and credit review.</label>
 </fieldset>
-<div class="fnav"><button class="btn btn--ghost" type="button" data-prev hidden>Back</button><span></span><button class="btn" type="button" data-next>Continue</button><button class="btn btn--lime" type="submit" data-submit hidden>Submit application</button></div>
-</form>
+<div class="fnav"><button class="btn btn--ghost" type="button" data-prev hidden>Back</button><span></span><button class="btn" type="button" data-next>Continue</button><button class="btn btn--lime" type="submit" data-submit hidden disabled aria-disabled="true">Submit application</button></div>
+<p class="swishtag-demo-note" style="margin:8px 0 0;font:600 12px/1.4 'Plus Jakarta Sans',Arial,sans-serif;color:#686b70">Demo only. This form does not send anything.</p></form>
 <div class="success notice notice--ok" data-success tabindex="-1"><h2 class="h3">Application received</h2><p style="margin:0">Thanks — reference <b class="mono">TA-2026-0418</b>. License and credit review usually completes within one business day. We'll email your portal invite.</p></div>
 </div>
 <aside class="aside"><div class="card"><h2 class="h3">What you get</h2><ul class="checks" style="margin:0"><li><span><b>Tiered contract pricing</b><br><span class="muted" style="font-size:.88rem">Four volume tiers on every SKU, plus account-specific contract prices once approved.</span></span></li><li><span><b>Net-30 / Net-60 terms</b><br><span class="muted" style="font-size:.88rem">Invoice billing, PO numbers on every order and consolidated monthly statements.</span></span></li><li><span><b>Reorder &amp; par-level kits</b><br><span class="muted" style="font-size:.88rem">Saved order guides and scheduled replenishment so exam rooms never run short.</span></span></li><li><span><b>Dedicated account rep</b><br><span class="muted" style="font-size:.88rem">A named rep for substitutions, backorders, recalls and GPO contract loading.</span></span></li></ul></div>
@@ -93,7 +93,7 @@
 <footer class="ftr">
 <div class="wrap ftr__top">
 <div><a class="logo" href="index.html"><span class="logo__mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z" fill="#c6ef5a"/></svg></span><span>Corvana<small>Clinical Supply</small></span></a><p style="margin:1rem 0 0;max-width:30ch">Contract medical supply for clinics, hospitals, schools and EMS. A fictional demo brand for the Aseptic theme.</p>
-<form class="ftr__news" action="#" data-toast="Thanks — you're on the clinical updates list."><label class="sr" for="fn">Email</label><input id="fn" type="email" placeholder="Recall &amp; price-change alerts" required><button class="btn btn--lime btn--sm" type="submit">Subscribe</button></form></div>
+<form class="ftr__news" data-toast="Thanks — you're on the clinical updates list." onsubmit="return false" data-demo-disabled="true"><label class="sr" for="fn">Email</label><input id="fn" type="text" placeholder="Recall &amp; price-change alerts" disabled aria-disabled="true"><button class="btn btn--lime btn--sm" type="submit" disabled aria-disabled="true">Subscribe</button><p class="swishtag-demo-note" style="margin:8px 0 0;font:600 12px/1.4 'Plus Jakarta Sans',Arial,sans-serif;color:#686b70">Demo only. This form does not send anything.</p></form></div>
 <div><h3>Shop</h3><ul><li><a href="collection.html?cat=gloves-ppe">Gloves &amp; PPE</a></li><li><a href="collection.html?cat=wound-care">Wound Care</a></li><li><a href="collection.html?cat=diagnostics">Diagnostics</a></li><li><a href="collection.html?cat=instruments">Instruments</a></li><li><a href="collection.html?cat=mobility">Mobility</a></li><li><a href="collection.html?cat=clinic-furniture">Clinic Furniture</a></li></ul></div>
 <div><h3>Trade</h3><ul><li><a href="trade-application.html">Open a clinic account</a></li><li><a href="portal.html">B2B portal sign-in</a></li><li><a href="quick-order.html">Quick order by SKU</a></li><li><a href="kits.html">Par-level &amp; reorder kits</a></li><li><a href="quote.html">Request a quote</a></li></ul></div>
 <div><h3>Institutions</h3><ul><li><a href="procurement.html">Hospitals &amp; IDNs</a></li><li><a href="procurement.html#segments">Schools &amp; universities</a></li><li><a href="procurement.html#segments">EMS &amp; government</a></li><li><a href="quote.html">Contract sales</a></li><li><a href="locator.html">Distributor locator</a></li></ul></div>
