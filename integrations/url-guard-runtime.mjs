@@ -74,6 +74,28 @@ async function legacyBlogRedirect(req, res, query) {
   return true;
 }
 
+// Theme previews live as static files under public/themes. Their pages use relative
+// links (cart.html, assets/theme.css), which only resolve inside the theme when the
+// URL has a trailing slash. The adapter's trailingSlash "ignore" serves a directory
+// index at the slashless URL instead of redirecting, so /themes/quad would load the
+// home page but break those relative links. Send directory URLs to the slashed form.
+function redirectThemeDirectory(req, res, decoded, query) {
+  if (decoded !== "/themes" && !decoded.startsWith("/themes/")) return false;
+  if (decoded.endsWith("/") || path.posix.extname(decoded)) return false;
+  const indexFile = path.resolve(CLIENT_DIR, "." + decoded, "index.html");
+  const root = path.resolve(CLIENT_DIR) + path.sep;
+  if (!indexFile.startsWith(root)) return false;
+  try {
+    if (!fs.statSync(indexFile).isFile()) return false;
+  } catch {
+    return false;
+  }
+  res.statusCode = 301;
+  res.setHeader("Location", encodeURI(decoded) + "/" + query);
+  res.end();
+  return true;
+}
+
 function isPrerenderedPage(pathname) {
   if (pageCache.has(pathname)) return pageCache.get(pathname);
   const file = path.resolve(CLIENT_DIR, "." + pathname, "index.html");
@@ -135,7 +157,7 @@ export function urlGuard(req, res) {
   let target = decoded;
   if (target.endsWith("/index.html")) target = target.slice(0, -"index.html".length);
   target = target.replace(/\/{2,}$/, "/");
-  if (target === decoded) return false;
+  if (target === decoded) return redirectThemeDirectory(req, res, decoded, query);
 
   const pageDir = target.endsWith("/") ? target : target + "/";
   if (!isPrerenderedPage(pageDir)) return false;
