@@ -1,0 +1,79 @@
+/* =====================================================================
+   Everlark Health Company Store — design tokens
+   Palette: deep evergreen-teal + warm coral + warm cream.
+   ===================================================================== */
+@font-face { font-family: "Fraunces"; src: url("../fonts/fraunces.woff2") format("woff2"); font-weight: 300 800; font-display: swap; }
+@font-face { font-family: "Fraunces"; src: url("../fonts/fraunces-italic.woff2") format("woff2"); font-weight: 300 800; font-style: italic; font-display: swap; }
+@font-face { font-family: "Manrope"; src: url("../fonts/manrope.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+@font-face { font-family: "Instrument Serif"; src: url("../fonts/instrument-serif-italic.woff2") format("woff2"); font-style: italic; font-display: swap; }
+
+:root {
+  /* Color roles */
+  --color-bg: #FBF7F1;              /* warm cream page */
+  --color-surface: #FFFFFF;
+  --color-surface-alt: #F3EBDF;     /* warm sand panel */
+  --color-text: #14302D;            /* deep teal-ink */
+  --color-text-muted: #4B5E5B;
+  --color-brand: #0E3B38;           /* deep evergreen teal */
+  --color-brand-strong: #082826;
+  --color-brand-mid: #1B5E63;
+  --color-brand-contrast: #FFFFFF;
+  --color-accent: #B4442F;          /* coral, text-safe on cream/white (5.5:1) */
+  --color-accent-contrast: #FFFFFF;
+  --color-coral: #E8684F;           /* decorative coral */
+  --color-coral-soft: #F6C9BC;
+  --color-highlight: #F2A28E;       /* coral on dark teal */
+  --color-border: #E3DACE;
+  --color-border-strong: #8A8176;
+  --color-focus: #0B5FFF;
+  --color-success: #17663A;
+  --color-error: #B42318;
+  --color-sale: #B4442F;
+  --color-hero: #0E3B38;
+  --color-hero-2: #17514C;
+  --color-beige: #ECDFC8;           /* compare slider left */
+  --color-mist: #D5DFE5;            /* compare slider right */
+  --radius-scale: 1;
+
+  /* Type */
+  --font-display: "Fraunces", "Georgia", serif;
+  --font-serif-italic: "Instrument Serif", "Fraunces", Georgia, serif;
+  --font-body: "Manrope", "Segoe UI", system-ui, sans-serif;
+  --fs-xs: 0.8125rem;
+  --fs-sm: 0.9375rem;
+  --fs-md: 1rem;
+  --fs-lg: 1.125rem;
+  --fs-xl: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+  --fs-2xl: clamp(1.75rem, 1.3rem + 1.6vw, 2.75rem);
+  --fs-3xl: clamp(2.4rem, 1.5rem + 3.4vw, 4.6rem);
+
+  /* Spacing (4px base) */
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 24px;
+  --sp-6: 32px; --sp-7: 48px; --sp-8: 64px; --sp-9: 96px;
+
+  /* Radius */
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 28px;
+  --radius-pill: 999px;
+
+  /* Elevation */
+  --shadow-sm: 0 1px 2px rgba(14, 40, 38, .06), 0 1px 1px rgba(14, 40, 38, .04);
+  --shadow-md: 0 6px 20px -6px rgba(14, 40, 38, .16), 0 2px 6px rgba(14, 40, 38, .06);
+  --shadow-lg: 0 24px 60px -20px rgba(14, 40, 38, .35);
+
+  /* Motion */
+  --dur-fast: 150ms;
+  --dur-base: 240ms;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+
+  /* Layout */
+  --container: 1360px;
+  --gutter: clamp(16px, 4vw, 40px);
+  --header-h: 80px;
+  --tap: 44px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur-fast: 0ms; --dur-base: 0ms; }
+}

@@ -6,11 +6,12 @@ import { themeCollection } from '../../data/theme-collection.js';
 export const prerender = true;
 
 const title = 'Company Store Theme Collection | Swishtag';
-const description = '22 Shopify themes for company stores, pop-up shops and B2B storefronts, each designed around one industry, with a live preview.';
-const canonical = 'https://swishtag.com/themes/';
-const robots = 'noindex, nofollow';
 const themes = themeCollection.themes;
 const featured = themes.filter((theme) => theme.featured);
+const count = themes.length;
+const description = `${count} Shopify themes for company stores, pop-up shops and B2B storefronts, each designed around one industry, with a live preview.`;
+const canonical = 'https://swishtag.com/themes/';
+const robots = 'noindex, nofollow';
 
 const arrow = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>';
 ---
@@ -21,15 +22,15 @@ const arrow = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9
       <div class="page-shell">
         <p class="eyebrow">Theme collection · {themeCollection.updated}</p>
         <h1>Swishtag Company Store Theme Collection</h1>
-        <p class="theme-lede">22 Shopify themes for company stores, pop-up shops and B2B storefronts, each designed around one industry. Every theme is generic and reusable: your client’s brand replaces the “Your Brand” placeholder, the store is configured in the Shopify editor, and each one comes as an upload-ready package with a sample product import file. This page presents the full collection in featured order, with a live preview for each.</p>
+        <p class="theme-lede">{count} Shopify themes for company stores, pop-up shops and B2B storefronts, each designed around one industry. Every theme is generic and reusable: your client’s brand replaces the “Your Brand” placeholder, the store is configured in the Shopify editor, and each one comes as an upload-ready package with a sample product import file. This page presents the full collection in featured order, with a live preview for each.</p>
         <div class="theme-actions">
           <a class="btn btn--primary" href="#top-picks">See the featured themes</a>
-          <a class="btn btn--secondary" href="#all-themes">Browse all 22</a>
+          <a class="btn btn--secondary" href="#all-themes">Browse all {count}</a>
         </div>
         <ul class="theme-stats">
-          <li><strong>22</strong><span>Store themes</span></li>
-          <li><strong>22</strong><span>Industries covered</span></li>
-          <li><strong>22</strong><span>Upload-ready packages</span></li>
+          <li><strong>{count}</strong><span>Store themes</span></li>
+          <li><strong>{count}</strong><span>Industries covered</span></li>
+          <li><strong>{count}</strong><span>Upload-ready packages</span></li>
           <li><strong>2</strong><span>Layouts tuned: desktop and mobile</span></li>
         </ul>
       </div>
@@ -38,7 +39,7 @@ const arrow = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9
     <section class="theme-block" id="industries">
       <div class="page-shell">
         <p class="eyebrow">Industries covered</p>
-        <h2>One theme for each of 22 industries</h2>
+        <h2>One theme for each of {count} industries</h2>
         <ol class="theme-industries">
           {themes.map((theme) => (
             <li>
@@ -92,7 +93,7 @@ const arrow = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9
     <section class="theme-block" id="all-themes">
       <div class="page-shell">
         <p class="eyebrow">Full collection</p>
-        <h2>All 22 themes</h2>
+        <h2>All {count} themes</h2>
         <p class="theme-sub">The full collection in featured order. Each card shows the desktop home page with a phone view, the industry and a link to the live store.</p>
         <ol class="theme-jump" aria-label="Jump to a theme">
           {themes.map((theme) => (

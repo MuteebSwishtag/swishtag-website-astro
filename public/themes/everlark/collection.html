@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en" data-palette="everlark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Collection | Everlark Health Company Store</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/catalog.css">
+  <link rel="stylesheet" href="css/product.css">
+  <link rel="stylesheet" href="css/cart.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/hospital.css">
+<meta name="robots" content="noindex, nofollow"></head>
+<body data-page="collection"><div id="swishtag-demo-bar" role="note" style="position:sticky;top:0;z-index:2147483646;display:flex !important;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;box-sizing:border-box;width:100%;margin:0;padding:10px 16px;background:#202124;color:#fff;font-family:Arial,sans-serif;font-size:14px;font-weight:650;line-height:1.35;text-align:center"><strong style="font-weight:800">Demo theme by Swishtag.</strong><span>This is not a real store.</span><a href="#" style="color:#c2ff02;font-weight:800;text-decoration:underline">All theme previews</a></div>
+  <main id="main">
+    <div class="container coll-banner">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li aria-current="page" id="bc-current">All products</li></ol></nav>
+      <h1 id="coll-title">All products</h1>
+      <p id="coll-desc"></p>
+    </div>
+    <div class="container" id="role-strip-wrap" hidden>
+      <div class="role-strip" id="role-strip" aria-label="Shop scrubs by role"></div>
+    </div>
+    <div class="container"><div class="subchips" id="subchips" aria-label="Related categories"></div></div>
+    <div class="container catalog">
+      <aside class="filters" id="filters-desktop" aria-label="Filters"></aside>
+      <div>
+        <div class="toolbar">
+          <button class="btn btn--outline filter-toggle" type="button" data-open="filter-drawer" aria-controls="filter-drawer">Filter</button>
+          <p class="result-count" id="result-count" role="status"></p>
+          <div class="toolbar__right">
+            <label class="visually-hidden" for="sort">Sort by</label>
+            <select class="select" id="sort">
+              <option value="featured">Featured</option>
+              <option value="best">Best selling</option>
+              <option value="az">Alphabetically, A–Z</option>
+              <option value="za">Alphabetically, Z–A</option>
+              <option value="price-asc">Price, low to high</option>
+              <option value="price-desc">Price, high to low</option>
+              <option value="new">Date, new to old</option>
+            </select>
+            <div class="density" role="group" aria-label="Grid density" id="density"></div>
+          </div>
+        </div>
+        <div class="chips" id="applied-chips" aria-label="Applied filters"></div>
+        <div class="grid" id="coll-grid" data-density="4"></div>
+      </div>
+    </div>
+    <div class="container coll-seo">
+      <details><summary>About the Everlark company store</summary><p class="muted" style="max-width:70ch">Every item in this store is decorated to Everlark brand standards. Employees can use their annual allowance at checkout, and departments can order by size run with a purchase order number. Placeholder copy for the prototype.</p></details>
+    </div>
+  </main>
+  <div class="drawer drawer--left" id="filter-drawer" aria-hidden="true">
+    <div class="drawer__backdrop" data-close></div>
+    <div class="drawer__panel" role="dialog" aria-modal="true" aria-label="Filters">
+      <div class="drawer__head"><h2>Filter & sort</h2><button class="icon-btn" type="button" data-close data-autofocus aria-label="Close filters"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+      <div class="drawer__body" id="filters-mobile"></div>
+      <div class="drawer__foot"><button class="btn btn--primary btn--block" type="button" data-close id="filter-apply">Show results</button></div>
+    </div>
+  </div>
+  <script src="js/products.js"></script>
+  <script src="js/products-art.js"></script>
+  <script src="js/icons.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/cards.js"></script>
+  <script src="js/collection.js"></script>
+<script>document.addEventListener("DOMContentLoaded",function(){var b=document.getElementById("swishtag-demo-bar");if(b)document.body.prepend(b);});</script></body>
+</html>

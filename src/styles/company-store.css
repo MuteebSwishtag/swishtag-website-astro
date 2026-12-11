@@ -331,7 +331,7 @@ html:has(.company-store) body { background: #fff; }
 }
 
 /* Theme preview cards. The frame stays the same shape; the screenshot covers it.
-   22 cards at the old 3-card pace: 72s * 22/3. */
+   27 cards at the old 3-card pace: 72s * 27/3. */
 .company-store .concept-slide__link {
   display: block;
   position: relative;
@@ -344,7 +344,7 @@ html:has(.company-store) body { background: #fff; }
   object-position: center top;
 }
 .company-store .concepts-section .concept-track {
-  animation-duration: 528s;
+  animation-duration: 648s;
 }
 .company-store .concept-slide__newtab {
   position: absolute;

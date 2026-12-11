@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en" data-palette="corporate">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Wishlist | Northline Logistics BrandShop</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/catalog.css">
+  <link rel="stylesheet" href="css/product.css">
+  <link rel="stylesheet" href="css/cart.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script>try{var p=new URLSearchParams(location.search).get('palette')||JSON.parse(localStorage.getItem('nl_palette')||'"corporate"');document.documentElement.setAttribute('data-palette',p)}catch(e){}</script>
+<meta name="robots" content="noindex, nofollow"></head>
+<body data-page="wishlist"><div id="swishtag-demo-bar" role="note" style="position:sticky;top:0;z-index:2147483646;display:flex !important;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;box-sizing:border-box;width:100%;margin:0;padding:10px 16px;background:#202124;color:#fff;font-family:'Plus Jakarta Sans',Arial,sans-serif;font-size:14px;font-weight:650;line-height:1.35;text-align:center"><strong style="font-weight:800">Demo theme by Swishtag.</strong><span>This is not a real store.</span><a href="#" style="color:#c2ff02;font-weight:800;text-decoration:underline">All theme previews</a></div>
+  <main id="main">
+    <div class="container page-head">
+      <div>
+        <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li aria-current="page">Wishlist</li></ol></nav>
+        <h1>Your wishlist <span class="muted" id="wish-count"></span></h1>
+        <p class="muted" id="wish-sub">Saved on this device. Share the link to send your list to a teammate or your Brand Advisor.</p>
+      </div>
+      <div class="wish-head-actions" id="wish-actions">
+        <button class="btn btn--outline" type="button" id="wish-share"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.6M8.2 13.2l7.6 4.6"/></svg> Share wishlist</button>
+        <button class="btn btn--primary" type="button" id="wish-add-all">Move all to cart</button>
+      </div>
+    </div>
+    <div class="container" id="shared-banner" hidden style="margin-bottom:20px">
+      <div class="progress"><div class="progress__text" id="shared-text"></div><button class="btn btn--outline" type="button" id="shared-save" style="margin-top:8px">Save these items to my wishlist</button></div>
+    </div>
+    <div class="container" style="padding-bottom:72px">
+      <div class="grid wish-grid" id="wish-grid" data-density="4"></div>
+      <div class="wish-empty" id="wish-empty" hidden>
+        <div class="heart-illo"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.8a4.3 4.3 0 0 1 7.5 2.7c0 5.4-7.5 10-7.5 10Z"/></svg></div>
+        <h2>Your wishlist is empty</h2>
+        <p>Tap the heart on any product to save it here for later.</p>
+        <a class="btn btn--primary btn--lg" href="collection.html?c=all">Browse products</a>
+      </div>
+    </div>
+  </main>
+  <script src="js/products.js"></script>
+  <script src="js/products-art.js"></script>
+  <script src="js/icons.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/cards.js"></script>
+  <script src="js/wishlist.js"></script>
+<script>document.addEventListener("DOMContentLoaded",function(){var b=document.getElementById("swishtag-demo-bar");if(b)document.body.prepend(b);});</script></body>
+</html>

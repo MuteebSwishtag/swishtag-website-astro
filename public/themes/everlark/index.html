@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en" data-palette="everlark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Home | Everlark Health Company Store</title>
+  <meta name="description" content="Prototype of an original Shopify company-store theme for a US hospital system: scrubs for students, doctors, nurses and allied health.">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/catalog.css">
+  <link rel="stylesheet" href="css/product.css">
+  <link rel="stylesheet" href="css/cart.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/hospital.css">
+<meta name="robots" content="noindex, nofollow"></head>
+<body data-page="home"><div id="swishtag-demo-bar" role="note" style="position:sticky;top:0;z-index:2147483646;display:flex !important;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;box-sizing:border-box;width:100%;margin:0;padding:10px 16px;background:#202124;color:#fff;font-family:Arial,sans-serif;font-size:14px;font-weight:650;line-height:1.35;text-align:center"><strong style="font-weight:800">Demo theme by Swishtag.</strong><span>This is not a real store.</span><a href="#" style="color:#c2ff02;font-weight:800;text-decoration:underline">All theme previews</a></div>
+  <main id="main">
+
+    <!-- 3. Hero banner -->
+    <section class="hero eh-hero" aria-labelledby="hero-title" aria-roledescription="carousel">
+      <div class="eh-hero__slides" id="hero-slides">
+        <div class="eh-hero__slide is-active" data-slide="0">
+          <img src="images/lifestyle/hero-team.webp" width="1280" height="720" alt="Diverse Everlark Health care team of nurses and a physician in deep teal scrubs and a white lab coat smiling in a bright hospital atrium" fetchpriority="high" decoding="async">
+        </div>
+        <div class="eh-hero__slide" data-slide="1" aria-hidden="true">
+          <img src="images/lifestyle/students.webp" width="864" height="1152" alt="Three American nursing and medical students in teal scrubs walking across a sunny university medical campus" loading="lazy" decoding="async">
+        </div>
+        <div class="eh-hero__slide" data-slide="2" aria-hidden="true">
+          <img src="images/lifestyle/doctors.webp" width="864" height="1152" alt="American physician in a white lab coat over teal scrubs smiling in a hospital corridor" loading="lazy" decoding="async">
+        </div>
+      </div>
+      <div class="eh-hero__shade" aria-hidden="true"></div>
+      <div class="container eh-hero__content">
+        <div class="eh-hero__copy">
+          <p class="eyebrow eh-hero__eyebrow" id="hero-eyebrow">Everlark Cares · Staff &amp; Student Store</p>
+          <h1 id="hero-title"><span id="hero-headline">Made for every shift.<br><em>Worn with heart.</em></span></h1>
+          <p class="lead" id="hero-lead">One company store for Everlark Health staff, physicians and students. Choose your scrubs, add your name and credentials, and order by the size run.</p>
+          <div class="hero__ctas">
+            <a class="btn btn--coral btn--lg" id="hero-cta" href="collection.html?c=scrubs">Shop Everlark Cares</a>
+            <a class="btn btn--ghost-light btn--lg" id="hero-cta2" href="collection.html?c=students">Shop students</a>
+          </div>
+        </div>
+      </div>
+      <div class="eh-hero__controls">
+        <button class="eh-hero__arrow" type="button" data-hero-prev aria-label="Previous slide"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+        <div class="eh-hero__dots" role="tablist" aria-label="Hero slides">
+          <button role="tab" type="button" data-hero-dot="0" aria-selected="true" aria-label="Slide 1: Made for every shift"></button>
+          <button role="tab" type="button" data-hero-dot="1" aria-selected="false" aria-label="Slide 2: Student scrubs"></button>
+          <button role="tab" type="button" data-hero-dot="2" aria-selected="false" aria-label="Slide 3: Physician coats"></button>
+        </div>
+        <button class="eh-hero__arrow" type="button" data-hero-next aria-label="Next slide"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+        <button class="eh-hero__pause" type="button" data-hero-pause aria-label="Pause slideshow"><svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button>
+      </div>
+    </section>
+
+    <!-- 4. Shop branded must-haves: intro + category tiles -->
+    <section class="section eh-musthaves" aria-labelledby="must-title">
+      <div class="container eh-musthaves__intro reveal">
+        <h2 id="must-title" class="display-xl">Shop Everlark Branded <em>Must-Haves</em></h2>
+        <p class="muted">Scrubs, lab coats and everyday essentials for every role at Everlark — from first-day students to attending physicians. All in one place, ready for your shift.</p>
+        <a class="btn btn--outline btn--lg" href="collection.html?c=all">Browse Everlark essentials</a>
+      </div>
+      <div class="container eh-catbar reveal">
+        <p class="eh-catbar__count" aria-hidden="true"><span id="cat-now">01</span> <i></i> <span id="cat-total">18</span></p>
+        <div class="eh-catbar__tools">
+          <div class="eh-catbar__progress" aria-hidden="true"><span id="cat-progress"></span></div>
+          <div class="eh-catnav">
+            <button class="eh-catnav__btn" type="button" data-cat-prev aria-controls="cat-car" aria-label="Previous categories"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+            <button class="eh-catnav__btn" type="button" data-cat-next aria-controls="cat-car" aria-label="Next categories"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+          </div>
+        </div>
+      </div>
+      <div class="eh-catcar" id="cat-car" role="region" aria-roledescription="carousel" aria-label="Shop by category" tabindex="0">
+        <ul class="eh-catcar__track" id="tiles"></ul>
+      </div>
+    </section>
+
+    <!-- 5. Monthly special (split promo) -->
+    <section class="section--tight" id="special" aria-labelledby="special-title">
+      <div class="container">
+        <div class="eh-special reveal">
+          <div class="eh-special__body">
+            <p class="eyebrow">New month. New layers.</p>
+            <h2 id="special-title" class="display-lg">December <em>Sherpa</em> Special</h2>
+            <p class="eh-special__price">Starting at <strong>$58/ea.</strong></p>
+            <p class="muted">Keep warm between the parking garage and the unit with the Everlark sherpa fleece jacket, embroidered with your name and credentials.</p>
+            <a class="btn btn--primary btn--lg" href="product.html?id=fleece">Shop the special</a>
+          </div>
+          <div class="eh-special__media">
+            <img src="images/lifestyle/special-fleece.webp" width="1152" height="864" alt="Two American healthcare workers in deep teal sherpa fleece jackets over teal scrubs outside a hospital entrance on a winter morning" loading="lazy" decoding="async">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Scrolling word marquee -->
+    <div class="eh-marquee" aria-label="Comfort · Embroidered · Shift-ready · Personal">
+      <div class="eh-marquee__track">
+        <span>Comfort</span><i aria-hidden="true">✦</i><span>Embroidered</span><i aria-hidden="true">✦</i><span>Shift-ready</span><i aria-hidden="true">✦</i><span>Personal</span><i aria-hidden="true">✦</i>
+        <span aria-hidden="true">Comfort</span><i aria-hidden="true">✦</i><span aria-hidden="true">Embroidered</span><i aria-hidden="true">✦</i><span aria-hidden="true">Shift-ready</span><i aria-hidden="true">✦</i><span aria-hidden="true">Personal</span><i aria-hidden="true">✦</i>
+        <span aria-hidden="true">Comfort</span><i aria-hidden="true">✦</i><span aria-hidden="true">Embroidered</span><i aria-hidden="true">✦</i><span aria-hidden="true">Shift-ready</span><i aria-hidden="true">✦</i><span aria-hidden="true">Personal</span><i aria-hidden="true">✦</i>
+      </div>
+    </div>
+
+    <!-- 7. Dark full-width banner (onboarding kits) -->
+    <section class="eh-banner eh-banner--kit" aria-labelledby="banner-title">
+      <div class="eh-banner__bg" aria-hidden="true"></div>
+      <div class="container eh-banner__inner reveal">
+        <div class="eh-banner__copy">
+          <p class="eyebrow eh-banner__eyebrow">Welcome to the team</p>
+          <h2 id="banner-title" class="display-lg">Everlark <em>Onboarding Kits</em></h2>
+          <p>Everything a new hire needs on day one, packed in one branded box: embroidered scrubs, a coral shift tumbler, a canvas tote and a photo-ID badge reel with lanyard.</p>
+          <ul class="eh-banner__chips" aria-label="Kit includes">
+            <li>Embroidered scrubs</li><li>Branded tumbler</li><li>Canvas tote</li><li>Badge reel + ID</li><li>Teal clogs</li>
+          </ul>
+          <div class="eh-banner__actions">
+            <a class="btn btn--light btn--lg" href="collection.html?c=kits">Shop onboarding kits</a>
+            <a class="eh-banner__link" href="collection.html?c=drinkware">See drinkware <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+        <div class="eh-banner__media" id="banner-media"></div>
+      </div>
+    </section>
+
+    <!-- 8. What's trending this season: 3 lifestyle cards -->
+    <section class="section" aria-labelledby="trend-title">
+      <div class="container">
+        <div class="section-head section-head--center reveal"><h2 id="trend-title" class="display-lg">What’s <em>Trending</em> This Season</h2></div>
+        <div class="eh-trend" id="trend"></div>
+      </div>
+    </section>
+
+    <!-- 9. Bestsellers: filter tabs + product carousel -->
+    <section class="section eh-best" aria-labelledby="tabs-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2 id="tabs-title" class="display-lg">Best<em>sellers</em></h2>
+          <div class="tabs eh-tabs" role="tablist" aria-label="Bestseller categories">
+            <button role="tab" id="tab-scrubs" aria-controls="panel-featured" aria-selected="true" data-tab="scrubs">Scrubs</button>
+            <button role="tab" id="tab-students" aria-controls="panel-featured" aria-selected="false" tabindex="-1" data-tab="students">Students</button>
+            <button role="tab" id="tab-doctors" aria-controls="panel-featured" aria-selected="false" tabindex="-1" data-tab="doctors">Doctors</button>
+            <button role="tab" id="tab-outer" aria-controls="panel-featured" aria-selected="false" tabindex="-1" data-tab="outerwear">Outerwear</button>
+            <button role="tab" id="tab-acc" aria-controls="panel-featured" aria-selected="false" tabindex="-1" data-tab="accessories">Accessories</button>
+          </div>
+          <div class="eh-carousel-nav">
+            <button class="icon-btn eh-round" type="button" data-car-prev="featured-car" aria-label="Previous products"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+            <button class="icon-btn eh-round" type="button" data-car-next="featured-car" aria-label="Next products"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+          </div>
+        </div>
+        <div id="featured-car" class="eh-carousel">
+          <div id="panel-featured" role="tabpanel" aria-labelledby="tab-scrubs" class="eh-carousel__track"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. Compare slider: On Shift / Off Shift -->
+    <section class="section eh-compare" aria-labelledby="compare-title">
+      <div class="container">
+        <div class="section-head section-head--center reveal">
+          <div>
+            <p class="eyebrow">Two looks, one team</p>
+            <h2 id="compare-title" class="display-lg"><em>On Shift</em> or <em>Off Shift</em></h2>
+          </div>
+        </div>
+      </div>
+      <div class="container eh-cmp-top reveal">
+        <div class="eh-look-tabs" role="tablist" aria-label="Choose a look">
+          <button role="tab" type="button" id="look-tab-nurse" data-look-tab="nurse" aria-selected="true" aria-controls="cmp">Nurse</button>
+          <button role="tab" type="button" id="look-tab-doctor" data-look-tab="doctor" aria-selected="false" tabindex="-1" aria-controls="cmp">Doctor</button>
+          <button role="tab" type="button" id="look-tab-student" data-look-tab="student" aria-selected="false" tabindex="-1" aria-controls="cmp">Student</button>
+        </div>
+        <p class="eh-cmp-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M3 12h18"/></svg> Drag the handle to change shifts</p>
+      </div>
+      <div class="eh-cmp" id="cmp" style="--pos:50%" role="tabpanel" aria-labelledby="look-tab-nurse">
+        <div class="eh-cmp__side eh-cmp__side--after">
+          <picture><source media="(max-width: 749px)" srcset="images/compare/cmp-nurse-off-m.webp"><img data-cmp-img="off" src="images/compare/cmp-nurse-off.webp" width="1152" height="864" alt="The same nurse off shift on a tree-lined street at golden hour, wearing an Everlark sherpa fleece jacket and holding a coffee" loading="lazy" decoding="async"></picture>
+        </div>
+        <div class="eh-cmp__side eh-cmp__side--before">
+          <picture><source media="(max-width: 749px)" srcset="images/compare/cmp-nurse-on-m.webp"><img data-cmp-img="on" src="images/compare/cmp-nurse-on.webp" width="1152" height="864" alt="American nurse on shift in a bright hospital corridor, wearing Everlark teal scrubs with a stethoscope and tablet" loading="lazy" decoding="async"></picture>
+        </div>
+
+        <div class="eh-cmp__overlay eh-cmp__overlay--before" aria-hidden="false">
+          <div class="eh-cmp__label eh-cmp__label--left">
+            <p class="eh-cmp__time"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span data-cmp-time="on">7:00 AM</span></p>
+            <p class="eh-cmp__title"><em>On</em> Shift</p>
+            <p class="eh-cmp__where" data-cmp-where="on">Hospital corridor · morning rounds</p>
+          </div>
+          <div class="eh-chip eh-chip--left" data-cmp-chip="on" role="button" tabindex="0" aria-label="Add the on-shift look"></div>
+        </div>
+        <div class="eh-cmp__overlay eh-cmp__overlay--after">
+          <div class="eh-cmp__label eh-cmp__label--right">
+            <p class="eh-cmp__time"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg><span data-cmp-time="off">7:30 PM</span></p>
+            <p class="eh-cmp__title"><em>Off</em> Shift</p>
+            <p class="eh-cmp__where" data-cmp-where="off">Coffee run · golden hour</p>
+          </div>
+          <div class="eh-chip eh-chip--right" data-cmp-chip="off" role="button" tabindex="0" aria-label="Add the off-shift look"></div>
+        </div>
+
+        <div class="eh-cmp__divider" aria-hidden="true">
+          <span class="eh-cmp__handle">
+            <svg class="eh-cmp__arr eh-cmp__arr--l" viewBox="0 0 16 24" fill="currentColor" aria-hidden="true"><path d="M12.5 3.5 4 12l8.5 8.5 1.8-1.8L7.6 12l6.7-6.7z"/></svg>
+            <svg class="eh-cmp__lark" viewBox="0 0 48 48"><path d="M8.5 35.5c1.5-6.5 6-10.3 12.3-10.3 2.6 0 4.7.7 6.4 2l3.3-6.4c1.2-2.3 3-3.6 5.4-3.8l3.6-.3-2.3 2.2 3.3 1.6-3.6 1c-.3 2.3-1.4 4.3-3.3 5.9l-6.8 5.6c-2.6 2.1-5.9 3.2-9.9 3.2H8.5Z" fill="currentColor"/><path d="M19.5 27.8c2.7-.2 5 .6 6.8 2.4-2.5 2-5.6 3-9.3 3 1.5-1.6 2.3-3.4 2.5-5.4Z" fill="#fff"/></svg>
+            <svg class="eh-cmp__arr eh-cmp__arr--r" viewBox="0 0 16 24" fill="currentColor" aria-hidden="true"><path d="M3.5 3.5 12 12l-8.5 8.5-1.8-1.8L8.4 12 1.7 5.3z"/></svg>
+          </span>
+        </div>
+        <input class="eh-cmp__range" id="cmp-range" type="range" min="0" max="100" value="50" step="1" aria-label="Reveal On Shift or Off Shift" aria-valuetext="50% On Shift, 50% Off Shift">
+      </div>
+      <div class="eh-compare__cta"><a class="btn btn--outline btn--lg" href="collection.html?c=apparel">Explore apparel</a></div>
+    </section>
+
+    <!-- 11. Two large image tiles: Students / Doctors & Physicians (Scrubs by role) -->
+    <section class="section--tight eh-roles" aria-labelledby="roles-title">
+      <div class="container">
+        <div class="section-head section-head--center reveal">
+          <div><p class="eyebrow">Scrubs · shop by role</p><h2 id="roles-title" class="display-lg">Students or <em>Doctors &amp; Physicians</em></h2></div>
+        </div>
+        <div class="eh-roles__grid">
+          <a class="eh-role eh-role--students reveal" href="collection.html?c=students">
+            <img src="images/lifestyle/students.webp" width="864" height="1152" alt="Three American nursing and medical students in teal scrubs walking on a university medical campus" loading="lazy" decoding="async">
+            <div class="eh-role__copy">
+              <p class="eh-role__kicker">Scrubs for</p>
+              <h3>Students</h3>
+              <p>Student-friendly prices, program-color scrubs and starter bundles for nursing, medical and PA / allied health students.</p>
+              <ul class="eh-role__chips"><li>Program colors</li><li>Short lab coats</li><li>Starter bundles</li><li>Jogger scrubs</li></ul>
+              <span class="btn btn--light">Shop students</span>
+            </div>
+          </a>
+          <a class="eh-role eh-role--doctors reveal" href="collection.html?c=doctors">
+            <img src="images/lifestyle/doctors.webp" width="864" height="1152" alt="American physician in a white long lab coat over teal scrubs in a hospital corridor" loading="lazy" decoding="async">
+            <div class="eh-role__copy">
+              <p class="eh-role__kicker">Scrubs for</p>
+              <h3>Doctors &amp; Physicians</h3>
+              <p>Tailored scrubs, physician long lab coats and polished layers for attendings, residents and fellows.</p>
+              <ul class="eh-role__chips"><li>Long lab coats</li><li>Tailored scrubs</li><li>Name + MD / DO</li><li>Quarter-zips</li></ul>
+              <span class="btn btn--light">Shop physicians</span>
+            </div>
+          </a>
+        </div>
+        <div class="eh-roles__more" aria-label="More roles">
+          <span>Also shop by role:</span>
+          <a href="collection.html?c=nurses">Nurses</a>
+          <a href="collection.html?c=allied">Allied Health &amp; Techs</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12. Names you know (heading) + 13. brand marquee -->
+    <section class="section--tight eh-names" aria-labelledby="names-title">
+      <div class="container section-head section-head--center reveal">
+        <div>
+          <h2 id="names-title" class="display-lg">Names You <em>Know</em></h2>
+          <p class="muted">Trusted scrubs and workwear brands, embroidered with the Everlark mark.</p>
+        </div>
+      </div>
+      <div class="eh-brands" aria-label="Scrubs and workwear brands">
+        <div class="eh-brands__track" id="brand-track"></div>
+      </div>
+    </section>
+
+    <!-- 14. Shop the look -->
+    <section class="section eh-look" aria-labelledby="look-title">
+      <div class="container look">
+        <div class="look__scene" id="look-scene"></div>
+        <div class="eh-look__copy">
+          <h2 id="look-title" class="display-lg">Shop the <em>look</em></h2>
+          <p class="muted">The 12-hour shift uniform: jogger scrubs, a badge reel and a tumbler that keeps coffee hot until handover. Tap a marker or an item to highlight it.</p>
+          <div class="look__list" id="look-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 15. Big statement -->
+    <section class="eh-statement" aria-labelledby="statement-title">
+      <div class="container reveal">
+        <h2 id="statement-title" class="eh-statement__text">Your Name. <span class="eh-statement__mark" aria-hidden="true"></span> <em>Your Credentials.</em></h2>
+        <p class="muted">Embroider “Jane Doe, RN” or “Alex Kim, Medical Student” on any scrub top, coat or fleece — preview it live before you order.</p>
+        <a class="btn btn--primary btn--lg" href="product.html?id=scrubtop">Try personalization</a>
+      </div>
+    </section>
+
+    <!-- 16. Recently viewed -->
+    <section class="section eh-recent" id="recent" aria-labelledby="recent-title" hidden>
+      <div class="container">
+        <div class="section-head reveal">
+          <h2 id="recent-title" class="display-lg">Recently <em>viewed</em></h2>
+          <div class="eh-carousel-nav">
+            <button class="icon-btn eh-round" type="button" data-car-prev="recent-car" aria-label="Previous recently viewed"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+            <button class="icon-btn eh-round" type="button" data-car-next="recent-car" aria-label="Next recently viewed"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+          </div>
+        </div>
+        <div id="recent-car" class="eh-carousel"><div class="eh-carousel__track" id="recent-track"></div></div>
+      </div>
+    </section>
+
+    <!-- Onboarding kits (company-store extra, anchor for nav) -->
+    <section class="section--tight" id="kits" aria-labelledby="kit-title">
+      <div class="container">
+        <div class="eh-kit reveal">
+          <div class="eh-kit__media"><img src="images/lifestyle/kit.webp" width="1152" height="864" alt="Flat lay of an Everlark onboarding kit: folded teal scrub top, white lab coat, insulated tumbler, canvas tote, badge reel and lanyard" loading="lazy" decoding="async"></div>
+          <div class="eh-kit__body">
+            <p class="eyebrow">Onboarding kits</p>
+            <h2 id="kit-title" class="display-lg">Welcome new hires &amp; <em>new cohorts</em> with a ready-made kit</h2>
+            <p class="muted">Scrubs, a lab coat, drinkware, a tote and a badge reel — sized per person and added to cart in one step. Pay by department allowance or PO.</p>
+            <ol class="kit__steps">
+              <li>Pick scrubs and a lab coat for the role</li>
+              <li>Add a tumbler, tote and badge reel</li>
+              <li>Personalize with name, credentials or program</li>
+            </ol>
+            <div class="hero__ctas" style="margin-top:0">
+              <a class="btn btn--primary btn--lg" href="collection.html?c=kits">Build a kit</a>
+              <a class="btn btn--outline btn--lg" href="#advisor" data-quote>Request a quote</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <span id="advisor" class="anchor-alias" aria-hidden="true"></span>
+  </main>
+
+  <script src="js/products.js"></script>
+  <script src="js/products-art.js"></script>
+  <script src="js/icons.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/cards.js"></script>
+  <script src="js/home.js"></script>
+<script>document.addEventListener("DOMContentLoaded",function(){var b=document.getElementById("swishtag-demo-bar");if(b)document.body.prepend(b);});</script></body>
+</html>

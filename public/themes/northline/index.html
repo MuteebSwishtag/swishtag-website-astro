@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en" data-palette="corporate">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Home | Northline Logistics BrandShop</title>
+  <meta name="description" content="Prototype of an original Shopify company-store theme for the US promo industry.">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/catalog.css">
+  <link rel="stylesheet" href="css/product.css">
+  <link rel="stylesheet" href="css/cart.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script>try{var p=new URLSearchParams(location.search).get('palette')||JSON.parse(localStorage.getItem('nl_palette')||'"corporate"');document.documentElement.setAttribute('data-palette',p)}catch(e){}</script>
+<meta name="robots" content="noindex, nofollow"></head>
+<body data-page="home"><div id="swishtag-demo-bar" role="note" style="position:sticky;top:0;z-index:2147483646;display:flex !important;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;box-sizing:border-box;width:100%;margin:0;padding:10px 16px;background:#202124;color:#fff;font-family:'Plus Jakarta Sans',Arial,sans-serif;font-size:14px;font-weight:650;line-height:1.35;text-align:center"><strong style="font-weight:800">Demo theme by Swishtag.</strong><span>This is not a real store.</span><a href="#" style="color:#c2ff02;font-weight:800;text-decoration:underline">All theme previews</a></div>
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero__grid">
+        <div class="hero__copy">
+          <p class="eyebrow">Winter uniform program · 2026</p>
+          <h1 id="hero-title">Gear that carries the <span data-brand-name>Northline</span> mark.</h1>
+          <p class="lead">One company store for the yard, the road and the desk. Pick your colors, add your name or department, and order by the size run.</p>
+          <div class="hero__ctas">
+            <a class="btn btn--light btn--lg" href="collection.html?c=apparel">Shop apparel</a>
+            <a class="btn btn--ghost-light btn--lg" href="#kits">Build a new-hire kit</a>
+          </div>
+          <div class="hero__meta">
+            <div><strong>5–7 days</strong>standard production</div>
+            <div><strong>$250</strong>annual employee allowance</div>
+            <div><strong>Free</strong>shipping over $75</div>
+          </div>
+        </div>
+        <div class="hero__visual" id="hero-visual">
+          <span class="hero__tag">New season · Winter crew program</span>
+          <div class="hero__card">
+            <small>Featured</small>
+            <strong>Northline Quarter-Zip</strong>
+            <span class="price">$54</span>
+            <a href="product.html?id=qzip">View product →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Category tiles -->
+    <section class="section" aria-labelledby="cat-title">
+      <div class="container">
+        <div class="section-head">
+          <div><p class="eyebrow">Shop by category</p><h2 id="cat-title">Find your fit</h2></div>
+          <a class="link-arrow" href="collection.html?c=all">All products <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+        <div class="tiles" id="tiles"></div>
+      </div>
+    </section>
+
+    <!-- Monthly special -->
+    <section class="section--tight" id="special" aria-labelledby="special-title">
+      <div class="container">
+        <div class="special">
+          <div class="special__media" id="special-media"></div>
+          <div class="special__body">
+            <p class="eyebrow">Monthly special · December</p>
+            <h2 id="special-title">Crew bundle: quarter-zip + ribbed beanie</h2>
+            <p class="muted">Two winter staples with matching <span data-brand-name>Northline</span> marks. Bundle pricing applies automatically in cart.</p>
+            <div class="special__price"><strong>$64</strong><s>$72</s><span class="badge">Save $8</span></div>
+            <div class="hero__ctas" style="margin-top:0">
+              <button class="btn btn--primary btn--lg" type="button" id="bundle-add">Add bundle to cart</button>
+              <a class="btn btn--outline btn--lg" href="product.html?id=qzip">Customize the quarter-zip</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Value marquee -->
+    <div class="marquee" aria-label="Store benefits">
+      <div class="marquee__track">
+        <span class="marquee__item">Employee allowance built in</span>
+        <span class="marquee__item">Name & logo personalization</span>
+        <span class="marquee__item">Size-run bulk ordering</span>
+        <span class="marquee__item">Department PO checkout</span>
+        <span class="marquee__item">Brand-approved decoration</span>
+        <span class="marquee__item marquee__dup" aria-hidden="true">Employee allowance built in</span>
+        <span class="marquee__item marquee__dup" aria-hidden="true">Name & logo personalization</span>
+        <span class="marquee__item marquee__dup" aria-hidden="true">Size-run bulk ordering</span>
+        <span class="marquee__item marquee__dup" aria-hidden="true">Department PO checkout</span>
+        <span class="marquee__item marquee__dup" aria-hidden="true">Brand-approved decoration</span>
+      </div>
+    </div>
+
+    <!-- Tabbed bestsellers -->
+    <section class="section" aria-labelledby="tabs-title">
+      <div class="container">
+        <div class="section-head">
+          <div><p class="eyebrow">Popular right now</p><h2 id="tabs-title">Crew favorites</h2></div>
+          <div class="tabs" role="tablist" aria-label="Featured products">
+            <button role="tab" id="tab-best" aria-controls="panel-featured" aria-selected="true" data-tab="bestsellers">Bestsellers</button>
+            <button role="tab" id="tab-new" aria-controls="panel-featured" aria-selected="false" tabindex="-1" data-tab="new">New arrivals</button>
+            <button role="tab" id="tab-onsite" aria-controls="panel-featured" aria-selected="false" tabindex="-1" data-tab="onsite">On-site picks</button>
+          </div>
+        </div>
+        <div id="panel-featured" role="tabpanel" aria-labelledby="tab-best" class="grid" data-density="4"></div>
+      </div>
+    </section>
+
+    <!-- On-site vs in-office -->
+    <section class="section--tight" aria-labelledby="context-title">
+      <div class="container">
+        <div class="section-head"><div><p class="eyebrow">Shop by where you work</p><h2 id="context-title">On-site or in-office?</h2><p>Two sides of the same <span data-brand-name>Northline</span> team — each with gear chosen for the job.</p></div></div>
+        <div class="compare">
+          <a class="context" href="collection.html?c=onsite" id="ctx-onsite">
+            <h3>On-site & yard</h3>
+            <p>Durable layers, hi-vis safety gear and warm headwear for docks, yards and warehouses.</p>
+            <ul class="context__list"><li>Hi-vis</li><li>Softshell</li><li>Hoodies</li><li>Beanies</li></ul>
+            <span class="link-arrow">Shop on-site gear</span>
+          </a>
+          <a class="context" href="collection.html?c=office" id="ctx-office">
+            <h3>In-office</h3>
+            <p>Polished polos, oxfords and desk essentials for dispatch, customer service and leadership.</p>
+            <ul class="context__list"><li>Polos</li><li>Oxfords</li><li>Quarter-zips</li><li>Drinkware</li></ul>
+            <span class="link-arrow">Shop office gear</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Brand strip -->
+    <section class="section--tight" aria-labelledby="brands-title">
+      <div class="container">
+        <div class="section-head"><div><p class="eyebrow">Approved brands</p><h2 id="brands-title">Made with trusted blanks</h2><p>Fictional supplier wordmarks used as placeholders.</p></div></div>
+        <div class="brands">
+          <div class="brand-chip">Ridgeline<small>Workwear</small></div>
+          <div class="brand-chip">Harbor Knit<small>Fleece</small></div>
+          <div class="brand-chip">Fieldstone<small>Headwear</small></div>
+          <div class="brand-chip">Copperline<small>Drinkware</small></div>
+          <div class="brand-chip">Atlas Goods<small>Bags</small></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Shop the look -->
+    <section class="section" aria-labelledby="look-title">
+      <div class="container look">
+        <div class="look__scene" id="look-scene"></div>
+        <div>
+          <p class="eyebrow">Shop the look</p>
+          <h2 id="look-title">The dispatch-desk uniform</h2>
+          <p class="muted">Tap a marker on the scene or pick an item from the list to see it highlighted.</p>
+          <div class="look__list" id="look-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Kit teaser -->
+    <section class="section--tight" id="kits" aria-labelledby="kit-title">
+      <div class="container">
+        <div class="kit">
+          <div>
+            <p class="eyebrow">Onboarding kits</p>
+            <h2 id="kit-title">Welcome new hires with a ready-made kit</h2>
+            <p class="muted">Choose apparel, drinkware and a bag, set sizes per person, and add the whole kit to cart in one step.</p>
+            <ol class="kit__steps">
+              <li>Pick apparel — tee, polo or fleece</li>
+              <li>Add drinkware and a bag</li>
+              <li>Personalize with name or department</li>
+            </ol>
+            <a class="btn btn--primary btn--lg" href="collection.html?c=all">Start a kit</a>
+          </div>
+          <div class="kit__stack" id="kit-stack"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Advisor + newsletter -->
+    <section class="section" id="advisor" aria-labelledby="advisor-title">
+      <div class="container contact-grid">
+        <div class="advisor">
+          <div class="advisor__avatar"><img src="images/lifestyle/advisor.webp" width="400" height="400" alt="" loading="lazy" decoding="async"></div>
+          <div>
+            <p class="eyebrow" style="color:var(--color-highlight)">Your Brand Advisor</p>
+            <h2 id="advisor-title"><span data-advisor>Morgan Hale</span></h2>
+            <p>Questions about decoration, department orders or bulk pricing? Your advisor helps with quotes, proofs and delivery dates.</p>
+            <ul class="advisor__links">
+              <li><a href="mailto:advisor@example.com"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg> advisor@example.com</a></li>
+              <li><a href="tel:+15550100"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg> (555) 010-0100</a></li>
+            </ul>
+            <a class="btn btn--light" href="#advisor">Request a quote</a>
+          </div>
+        </div>
+        <div class="newsletter">
+          <p class="eyebrow">Stay in the loop</p>
+          <h2>New drops and crew specials</h2>
+          <p class="muted">Monthly emails with new arrivals, allowance reminders and seasonal bundles. No spam.</p>
+          <form id="newsletter-form" novalidate onsubmit="return false" data-demo-disabled="true">
+            <label class="visually-hidden" for="newsletter-email">Email address</label>
+            <input class="input" id="newsletter-email" type="text" placeholder="Work email" autocomplete="off" disabled aria-disabled="true">
+            <button class="btn btn--primary" type="submit" disabled aria-disabled="true">Subscribe</button>
+          <p class="swishtag-demo-note" style="margin:8px 0 0;font:600 12px/1.4 Arial,sans-serif;color:#686b70">Demo only. This form does not send anything.</p></form>
+          <p class="form-msg" id="newsletter-msg" role="status"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/products.js"></script>
+  <script src="js/products-art.js"></script>
+  <script src="js/icons.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/cards.js"></script>
+  <script src="js/home.js"></script>
+<script>document.addEventListener("DOMContentLoaded",function(){var b=document.getElementById("swishtag-demo-bar");if(b)document.body.prepend(b);});</script></body>
+</html>

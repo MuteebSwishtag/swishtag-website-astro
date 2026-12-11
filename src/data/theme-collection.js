@@ -265,6 +265,56 @@ export const themeCollection = {
       "builtFor": "retail and grocery chains outfitting store teams with aprons, uniforms, name-badge kits and seasonal merch.",
       "description": "Fresh, energetic store for big store teams: aprons, uniforms, name-badge kits and seasonal merch.",
       "featured": null
+    },
+    {
+      "slug": "northline",
+      "rank": "23",
+      "code": "NL",
+      "name": "Northline",
+      "industry": "Logistics",
+      "builtFor": "logistics and freight teams ordering branded workwear, driver kits and company gear.",
+      "description": "A logistics company store with branded gear for drivers and office teams. Sample products and a fictional Northline mark.",
+      "featured": null
+    },
+    {
+      "slug": "everlark",
+      "rank": "24",
+      "code": "EH",
+      "name": "Everlark",
+      "industry": "Hospitals and healthcare",
+      "builtFor": "hospitals and care teams ordering shift wear, student kits and department gear.",
+      "description": "A healthcare company store for scrubs, shift wear and team kits, built around a fictional hospital brand.",
+      "featured": null
+    },
+    {
+      "slug": "crewmark",
+      "rank": "25",
+      "code": "CM",
+      "name": "Crewmark",
+      "industry": "Industrial safety workwear",
+      "builtFor": "crews ordering hi-vis workwear, helmets, gloves and site safety gear.",
+      "description": "A dark industrial workwear store for site crews, with collections for helmets, gloves, hi-vis and footwear.",
+      "featured": null
+    },
+    {
+      "slug": "crewmark-hivis",
+      "rank": "26",
+      "code": "HV",
+      "name": "Crewmark Hi-Vis",
+      "industry": "Industrial safety workwear",
+      "builtFor": "the same workwear catalog in a hi-vis yellow colorway for crews who want a brighter store.",
+      "description": "The Crewmark workwear store in black and hi-vis yellow. Same catalog, a brighter look.",
+      "featured": null
+    },
+    {
+      "slug": "wardline",
+      "rank": "27",
+      "code": "WD",
+      "name": "Wardline",
+      "industry": "Healthcare scrubs",
+      "builtFor": "healthcare teams reviewing a homepage for scrubs, lab coats and team uniforms.",
+      "description": "Homepage preview only. The Wardline scrubs homepage is included; inner store pages are not part of this demo, and links that would leave the homepage stay on this page.",
+      "featured": null
     }
   ]
 };

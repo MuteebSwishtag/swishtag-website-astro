@@ -1,0 +1,113 @@
+/* =====================================================================
+   Design tokens — change a few variables here (or pick a palette below)
+   to reskin the whole store for another client.
+   ===================================================================== */
+@font-face { font-family: "Bricolage Grotesque"; src: url("../fonts/bricolage.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+@font-face { font-family: "Instrument Sans"; src: url("../fonts/instrument.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: "Instrument Sans"; src: url("../fonts/instrument-italic.woff2") format("woff2"); font-weight: 400 700; font-style: italic; font-display: swap; }
+
+:root,
+[data-palette="corporate"] {
+  /* Color roles */
+  --color-bg: #F6F5F2;
+  --color-surface: #FFFFFF;
+  --color-surface-alt: #ECEAE3;
+  --color-text: #13202E;
+  --color-text-muted: #4B5563;
+  --color-brand: #12304F;
+  --color-brand-strong: #0B2238;
+  --color-brand-contrast: #FFFFFF;
+  --color-accent: #C2410C;
+  --color-accent-contrast: #FFFFFF;
+  --color-highlight: #F2C14E;        /* decorative badges on dark */
+  --color-border: #DAD6CD;
+  --color-border-strong: #8B857A;    /* input borders ≥ 3:1 */
+  --color-focus: #0B5FFF;
+  --color-success: #17663A;
+  --color-error: #B42318;
+  --color-sale: #B42318;
+  --color-hero: #12304F;
+  --color-hero-2: #1D4468;
+  --radius-scale: 1;
+}
+
+[data-palette="hospital"] {
+  --color-bg: #F3F7F6;
+  --color-surface: #FFFFFF;
+  --color-surface-alt: #E4EEEC;
+  --color-text: #102A2A;
+  --color-text-muted: #45585A;
+  --color-brand: #0B5D57;
+  --color-brand-strong: #073F3B;
+  --color-brand-contrast: #FFFFFF;
+  --color-accent: #8A3E12;
+  --color-accent-contrast: #FFFFFF;
+  --color-highlight: #9FE0D6;
+  --color-border: #D3DFDD;
+  --color-border-strong: #7E918F;
+  --color-focus: #0B5FFF;
+  --color-hero: #0B5D57;
+  --color-hero-2: #12756D;
+}
+
+[data-palette="campus"] {
+  --color-bg: #F7F5F1;
+  --color-surface: #FFFFFF;
+  --color-surface-alt: #ECE7F3;
+  --color-text: #1B1630;
+  --color-text-muted: #514B66;
+  --color-brand: #3B2A6B;
+  --color-brand-strong: #281B4D;
+  --color-brand-contrast: #FFFFFF;
+  --color-accent: #7A4E00;
+  --color-accent-contrast: #FFFFFF;
+  --color-highlight: #F0C24B;
+  --color-border: #DDD8E3;
+  --color-border-strong: #8A8398;
+  --color-focus: #0B5FFF;
+  --color-hero: #3B2A6B;
+  --color-hero-2: #4E3A86;
+}
+
+:root {
+  /* Type */
+  --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Instrument Sans", "Segoe UI", system-ui, sans-serif;
+  --fs-xs: 0.8125rem;
+  --fs-sm: 0.9375rem;
+  --fs-md: 1rem;
+  --fs-lg: 1.125rem;
+  --fs-xl: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+  --fs-2xl: clamp(1.6rem, 1.3rem + 1.2vw, 2.25rem);
+  --fs-3xl: clamp(2.1rem, 1.5rem + 2.6vw, 3.75rem);
+
+  /* Spacing (4px base) */
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 24px;
+  --sp-6: 32px; --sp-7: 48px; --sp-8: 64px; --sp-9: 96px;
+
+  /* Radius */
+  --radius-sm: calc(6px * var(--radius-scale));
+  --radius-md: calc(12px * var(--radius-scale));
+  --radius-lg: calc(20px * var(--radius-scale));
+  --radius-pill: 999px;
+
+  /* Elevation */
+  --shadow-sm: 0 1px 2px rgba(19, 32, 46, .06), 0 1px 1px rgba(19, 32, 46, .04);
+  --shadow-md: 0 6px 20px -6px rgba(19, 32, 46, .16), 0 2px 6px rgba(19, 32, 46, .06);
+  --shadow-lg: 0 24px 60px -20px rgba(19, 32, 46, .35);
+
+  /* Motion */
+  --dur-fast: 150ms;
+  --dur-base: 240ms;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+
+  /* Layout */
+  --container: 1360px;
+  --gutter: clamp(16px, 4vw, 40px);
+  --header-h: 76px;
+  --tap: 44px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur-fast: 0ms; --dur-base: 0ms; }
+}

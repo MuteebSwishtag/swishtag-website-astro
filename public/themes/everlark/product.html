@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en" data-palette="everlark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Product | Everlark Health Company Store</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/catalog.css">
+  <link rel="stylesheet" href="css/product.css">
+  <link rel="stylesheet" href="css/cart.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/hospital.css">
+<meta name="robots" content="noindex, nofollow"></head>
+<body data-page="product"><div id="swishtag-demo-bar" role="note" style="position:sticky;top:0;z-index:2147483646;display:flex !important;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;box-sizing:border-box;width:100%;margin:0;padding:10px 16px;background:#202124;color:#fff;font-family:Arial,sans-serif;font-size:14px;font-weight:650;line-height:1.35;text-align:center"><strong style="font-weight:800">Demo theme by Swishtag.</strong><span>This is not a real store.</span><a href="#" style="color:#c2ff02;font-weight:800;text-decoration:underline">All theme previews</a></div>
+  <main id="main">
+    <div class="container" style="padding-top:20px">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li><a href="collection.html?c=scrubs" id="bc-coll">Scrubs</a></li><li aria-current="page" id="bc-product"></li></ol></nav>
+    </div>
+    <div class="container pdp" id="pdp"></div>
+
+    <section class="section--tight pdp-tabs" id="details" aria-labelledby="details-title">
+      <div class="container">
+        <h2 id="details-title" class="visually-hidden">Product details</h2>
+        <div class="tabs" role="tablist" aria-label="Product details">
+          <button role="tab" id="dt-desc" aria-controls="dp-desc" aria-selected="true">Description</button>
+          <button role="tab" id="dt-deco" aria-controls="dp-deco" aria-selected="false" tabindex="-1">Decoration options</button>
+          <button role="tab" id="dt-ship" aria-controls="dp-ship" aria-selected="false" tabindex="-1">Shipping & returns</button>
+        </div>
+        <div id="dp-desc" role="tabpanel" aria-labelledby="dt-desc"><p id="desc-text" style="max-width:70ch"></p>
+          <table class="specs"><tbody>
+            <tr><th scope="row">Fabric</th><td>Mid-weight brushed fleece, 8.4 oz (demo spec)</td></tr>
+            <tr><th scope="row">Fit</th><td>Regular fit</td></tr>
+            <tr><th scope="row">Decoration</th><td>Embroidery, screen print, heat transfer</td></tr>
+            <tr><th scope="row">Care</th><td>Machine wash cold, inside out. Do not iron decoration.</td></tr>
+          </tbody></table>
+        </div>
+        <div id="dp-deco" role="tabpanel" aria-labelledby="dt-deco" hidden><p style="max-width:70ch">Embroidery is included on the left chest. Screen print and heat transfer are available for larger graphics. Back placements carry a small upcharge for the larger hoop or screen. All artwork follows the <span data-brand-name>Everlark</span> brand guidelines.</p></div>
+        <div id="dp-ship" role="tabpanel" aria-labelledby="dt-ship" hidden><p style="max-width:70ch">Standard production is 5–7 business days after proof approval. Customized items cannot be returned unless there is a defect or decoration error. Undecorated stock items can be exchanged within 30 days.</p></div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="rec-title">
+      <div class="container">
+        <div class="section-head"><div><p class="eyebrow">Pairs well with</p><h2 id="rec-title">Complete the uniform</h2></div><a class="link-arrow" href="collection.html?c=all">Shop all</a></div>
+        <div class="grid" id="recs" data-density="4"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Sticky add to cart -->
+  <div class="sticky-atc" id="sticky-atc" aria-label="Quick add to cart bar">
+    <div class="container sticky-atc__inner" id="sticky-inner"></div>
+  </div>
+
+  <!-- Size chart modal -->
+  <dialog class="modal" id="size-chart" aria-labelledby="sc-title">
+    <div class="modal__head"><h2 id="sc-title">Size chart</h2><button class="icon-btn" type="button" data-modal-close aria-label="Close size chart"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <div class="modal__body">
+      <div class="unit-toggle" role="group" aria-label="Units"><button type="button" data-unit="in" aria-pressed="true">Inches</button><button type="button" data-unit="cm" aria-pressed="false">Centimetres</button></div>
+      <div class="sc-wrap">
+        <div style="overflow:auto"><table class="sc-table" id="sc-table"></table></div>
+        <div>
+          <svg viewBox="0 0 200 240" role="img" aria-label="Diagram showing where chest and length are measured">
+            <path d="M70 30 C78 44 122 44 130 30 L160 40 L186 64 L170 92 L152 80 L152 210 L48 210 L48 80 L30 92 L14 64 L40 40 Z" fill="#E6E3DB" stroke="#6B7280" stroke-width="2"/>
+            <path d="M50 100 H150" stroke="#B4442F" stroke-width="2" stroke-dasharray="5 4"/><text x="100" y="94" text-anchor="middle" font-size="12" fill="#B4442F" font-family="Manrope, sans-serif">A · Chest</text>
+            <path d="M164 40 V210" stroke="#0E3B38" stroke-width="2" stroke-dasharray="5 4"/><text x="172" y="130" font-size="12" fill="#0E3B38" font-family="Manrope, sans-serif" transform="rotate(90 172 130)">B · Length</text>
+          </svg>
+          <p class="small muted"><strong>How to measure.</strong> Chest: measure around the fullest part of the chest. Length: from the highest point of the shoulder to the hem.</p>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="js/products.js"></script>
+  <script src="js/products-art.js"></script>
+  <script src="js/icons.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/cards.js"></script>
+  <script src="js/product.js"></script>
+<script>document.addEventListener("DOMContentLoaded",function(){var b=document.getElementById("swishtag-demo-bar");if(b)document.body.prepend(b);});</script></body>
+</html>
