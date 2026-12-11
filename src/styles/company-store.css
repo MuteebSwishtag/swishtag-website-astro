@@ -329,3 +329,37 @@ html:has(.company-store) body { background: #fff; }
 @media (max-width: 600px) {
   .company-store .hero { padding-bottom: 35px; }
 }
+
+/* Theme preview cards. The frame stays the same shape; the screenshot covers it.
+   22 cards at the old 3-card pace: 72s * 22/3. */
+.company-store .concept-slide__link {
+  display: block;
+  position: relative;
+  color: inherit;
+  text-decoration: none;
+  border-radius: 12px;
+}
+.company-store .concept-browser > img {
+  object-fit: cover;
+  object-position: center top;
+}
+.company-store .concepts-section .concept-track {
+  animation-duration: 528s;
+}
+.company-store .concept-slide__newtab {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+.company-store .concept-footer a:not(.button) {
+  color: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
