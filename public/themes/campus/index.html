@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Campus Store | Made-to-order university apparel</title>
+<meta name="description" content="Made-to-order apparel for students, clubs, and university departments. Add campus artwork on eligible styles.">
+<link rel="icon" href="assets/img/favicon.svg">
+<link rel="stylesheet" href="assets/css/theme.css">
+<meta name="robots" content="noindex, nofollow"></head>
+<body class="is-loading"><div id="swishtag-demo-bar" role="note" style="position:sticky;top:0;z-index:2147483646;display:flex !important;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;box-sizing:border-box;width:100%;margin:0;padding:10px 16px;background:#202124;color:#fff;font-family:Arial,sans-serif;font-size:14px;font-weight:650;line-height:1.35;text-align:center"><strong style="font-weight:800">Demo theme by Swishtag.</strong><span>This is not a real store.</span><a href="/themes/" style="color:#c2ff02;font-weight:800;text-decoration:underline">All theme previews</a></div>
+<svg class="sprite" aria-hidden="true" width="0" height="0">
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+  <symbol id="i-ruler" viewBox="0 0 24 24"><path d="M3 15 15 3l6 6L9 21l-6-6Z"/><path d="m7 11 2 2m1-5 2 2m1-5 2 2"/></symbol>
+  <symbol id="i-needle" viewBox="0 0 24 24"><path d="M4 20 18 6"/><circle cx="19" cy="5" r="1.6"/><path d="M4 14c3 0 6 3 6 6"/></symbol>
+  <symbol id="i-shirt" viewBox="0 0 24 24"><path d="M8 3 3 6l2 5 3-1v11h8V10l3 1 2-5-5-3a4 4 0 0 1-8 0Z"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c1-3.5 3.5-5.5 6.5-5.5s5.5 2 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.8c1.8.8 3 2.5 3.5 5.2"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+</svg>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- ============ HEADER GROUP: announcement-bar + header ============ -->
+<div class="announcement" role="region" aria-label="Announcements">
+  <div class="announcement__inner">
+    <button class="announcement__nav" type="button" data-ann="-1" aria-label="Previous announcement"><svg><use href="#i-left"/></svg></button>
+    <div class="announcement__track" aria-live="polite">
+      <p class="announcement__item is-active">Made to order for universities</p>
+      <p class="announcement__item">Campus artwork on eligible styles</p>
+      <p class="announcement__item">Student, club &amp; department orders welcome</p>
+    </div>
+    <button class="announcement__nav" type="button" data-ann="1" aria-label="Next announcement"><svg><use href="#i-right"/></svg></button>
+  </div>
+</div>
+
+<header class="header is-transparent" id="header">
+  <div class="header__inner">
+    <div class="header__left">
+      <button class="icon-btn header__burger" type="button" data-open="menu-drawer" aria-label="Open menu" aria-controls="menu-drawer" aria-expanded="false"><svg><use href="#i-menu"/></svg></button>
+      <nav class="nav" aria-label="Main">
+        <ul class="nav__list">
+          <li class="nav__item has-mega">
+            <button class="nav__link" type="button" aria-expanded="false" aria-controls="mega-apparel">Apparel</button>
+            <div class="mega" id="mega-apparel">
+              <div class="mega__inner">
+                <div class="mega__cols">
+                  <div class="mega__col">
+                    <p class="mega__title">Apparel</p>
+                    <ul>
+                      <li><a href="collection.html?c=all-apparel">All apparel</a></li>
+                      <li><a href="collection.html?c=t-shirts">T-Shirts</a></li>
+                      <li><a href="collection.html?c=fleece">Fleece &amp; Sweatshirts</a></li>
+                      <li><a href="collection.html?c=hats">Hats</a></li>
+                      <li><a href="collection.html?c=polos">Polos</a></li>
+                      <li><a href="collection.html?c=outerwear">Outerwear &amp; Jackets</a></li>
+                      <li><a href="collection.html?c=dress-shirts">Dress Shirts</a></li>
+                    </ul>
+                  </div>
+                  <div class="mega__col">
+                    <p class="mega__title">Campus gear</p>
+                    <ul>
+                      <li><a href="collection.html?c=backpacks">Backpacks</a></li>
+                      <li><a href="collection.html?c=drinkware">Drinkware</a></li>
+                      <li><a href="collection.html?c=notebooks">Notebooks</a></li>
+                    </ul>
+                    <p class="mega__title mega__title--spaced">Order help</p>
+                    <ul>
+                      <li><a href="#help=order" data-help="order">How to order</a></li>
+                      <li><a href="#size-chart" data-size-chart>Size charts</a></li>
+                      <li><a href="#help=contact" data-help="contact">University &amp; club orders</a></li>
+                    </ul>
+                  </div>
+                </div>
+                <div class="mega__promos">
+                  <a class="mega__promo" href="collection.html?c=fleece">
+                    <span class="mega__img"><img src="assets/img/pixel.gif" data-src="assets/img/mega-apparel.webp" alt="Two students talking outside a brick campus building" loading="lazy" width="1000" height="667"></span>
+                    <span class="mega__cap">Campus layers</span><span class="mega__sub">Fleece &amp; Sweatshirts</span>
+                  </a>
+                  <a class="mega__promo" href="collection.html?c=backpacks">
+                    <span class="mega__img"><img src="assets/img/pixel.gif" data-src="assets/img/mega-gear.webp" alt="Three students with backpacks walking along a campus path" loading="lazy" width="1000" height="667"></span>
+                    <span class="mega__cap">Between lectures</span><span class="mega__sub">Backpacks &amp; gear</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="nav__item"><a class="nav__link" href="collection.html?c=backpacks">Backpacks</a></li>
+          <li class="nav__item"><a class="nav__link" href="collection.html?c=drinkware">Drinkware</a></li>
+          <li class="nav__item"><a class="nav__link" href="collection.html?c=notebooks">Notebooks</a></li>
+        </ul>
+      </nav>
+    </div>
+    <a class="logo" href="#top"><span class="logo__word">Campus Store</span><span class="logo__sub">University apparel</span></a>
+    <div class="header__right">
+      <button class="icon-btn" type="button" data-open="search-drawer" aria-label="Search" aria-controls="search-drawer" aria-expanded="false"><svg><use href="#i-search"/></svg></button>
+      <a class="icon-btn hide-sm" href="#help=contact" data-help="contact" aria-label="Account and group orders"><svg><use href="#i-user"/></svg></a>
+      <button class="icon-btn cart-btn" type="button" data-open="cart-drawer" aria-label="Open cart" aria-controls="cart-drawer" aria-expanded="false"><svg><use href="#i-bag"/></svg><span class="cart-count" data-cart-count>0</span></button>
+    </div>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+<span id="top"></span>
+
+<!-- ============ 1. SLIDESHOW ============ -->
+<section class="slideshow" aria-roledescription="carousel" aria-label="Campus Store highlights" data-slideshow>
+  <div class="slideshow__slides">
+    <article class="slide is-active" aria-roledescription="slide" aria-label="1 of 3">
+      <picture class="slide__media">
+        <source media="(max-width: 700px)" srcset="assets/img/v/hero-walk-m-760.webp 760w, assets/img/hero-walk-m.webp 1080w" sizes="100vw" width="1080" height="1440">
+        <img src="assets/img/v/hero-walk-1600.webp" srcset="assets/img/v/hero-walk-1600.webp 1600w, assets/img/hero-walk.webp 2560w" sizes="100vw" alt="Three university students walking and talking along a brick campus path" width="2560" height="1707" fetchpriority="high">
+      </picture>
+      <div class="slide__content">
+        <p class="eyebrow"><span>Print-on-demand university apparel</span></p>
+        <h1 class="slide__title"><span class="line"><span>Wear your</span></span><span class="line"><span><em>campus pride.</em></span></span></h1>
+        <p class="slide__text"><span>Made-to-order apparel for students, clubs, and university departments. Add campus artwork on eligible styles.</span></p>
+        <div class="slide__ctas"><span><a class="btn btn--coral" href="#collections">Shop campus collections</a></span></div>
+      </div>
+    </article>
+    <article class="slide" aria-roledescription="slide" aria-label="2 of 3" aria-hidden="true">
+      <picture class="slide__media">
+        <source media="(max-width: 700px)" data-srcset="assets/img/v/hero-steps-m-760.webp 760w, assets/img/hero-steps-m.webp 1080w" sizes="100vw">
+        <source data-srcset="assets/img/v/hero-steps-1600.webp 1600w, assets/img/hero-steps.webp 2560w" sizes="100vw">
+        <img src="assets/img/pixel.gif" data-src="assets/img/v/hero-steps-1600.webp" alt="Two students smiling as they walk down the steps of a columned campus building" width="2560" height="1604">
+      </picture>
+      <div class="slide__content">
+        <p class="eyebrow"><span>The Campus Collection</span></p>
+        <h2 class="slide__title"><span class="line"><span>Your campus.</span></span><span class="line"><span><em>Your everyday.</em></span></span></h2>
+        <p class="slide__text"><span>For the lecture hall, the club room, and everything after. Make your campus wardrobe your own.</span></p>
+        <div class="slide__ctas"><span><a class="btn btn--coral" href="#featured">Explore the collection</a></span></div>
+      </div>
+    </article>
+    <article class="slide" aria-roledescription="slide" aria-label="3 of 3" aria-hidden="true">
+      <picture class="slide__media">
+        <source media="(max-width: 700px)" data-srcset="assets/img/v/hero-lawn-m-760.webp 760w, assets/img/hero-lawn-m.webp 1080w" sizes="100vw">
+        <source data-srcset="assets/img/v/hero-lawn-1600.webp 1600w, assets/img/hero-lawn.webp 2560w" sizes="100vw">
+        <img src="assets/img/pixel.gif" data-src="assets/img/v/hero-lawn-1600.webp" alt="Three college students walking across a sunny campus lawn with backpacks and books" width="2560" height="1707">
+      </picture>
+      <div class="slide__content">
+        <p class="eyebrow"><span>University &amp; club orders</span></p>
+        <h2 class="slide__title"><span class="line"><span>Made to order</span></span><span class="line"><span><em>for your group.</em></span></span></h2>
+        <p class="slide__text"><span>Clubs, teams and departments: choose your styles, mix sizes and add the artwork that brings your group together.</span></p>
+        <div class="slide__ctas"><span><a class="btn btn--coral" href="#help=contact" data-help="contact">Plan a group order</a></span></div>
+      </div>
+    </article>
+  </div>
+  <div class="slideshow__controls">
+    <div class="slideshow__dots" role="tablist" aria-label="Choose slide">
+      <button type="button" class="dot is-active" role="tab" aria-selected="true" aria-label="Slide 1"><span></span></button>
+      <button type="button" class="dot" role="tab" aria-selected="false" aria-label="Slide 2"><span></span></button>
+      <button type="button" class="dot" role="tab" aria-selected="false" aria-label="Slide 3"><span></span></button>
+    </div>
+    <button type="button" class="slideshow__pause" aria-label="Pause slideshow" data-pause><svg class="ic-pause"><use href="#i-pause"/></svg><svg class="ic-play"><use href="#i-play"/></svg></button>
+  </div>
+  <a class="slideshow__next-section" href="#collections" aria-label="Scroll to collections"><svg><use href="#i-down"/></svg></a>
+</section>
+
+<!-- ============ 2. COLLECTION LIST: Shop by Collection (scroll-snap rail) ============ -->
+<section class="section cl2" id="collections" aria-labelledby="collections-title">
+  <div class="rail-head" data-reveal>
+    <div class="rail-head__copy">
+      <p class="eyebrow">Made to order</p>
+      <h2 class="h-display" id="collections-title">Shop by <em>Collection</em></h2>
+      <p class="rail-head__text">From the lecture hall to the club fair: every campus staple, ready for your artwork.</p>
+    </div>
+    <div class="rail-nav" data-rail-nav="collections-rail">
+      <button class="round-btn" type="button" data-rail-step="-1" aria-label="Previous collections"><svg><use href="#i-left"/></svg></button>
+      <button class="round-btn" type="button" data-rail-step="1" aria-label="Next collections"><svg><use href="#i-right"/></svg></button>
+    </div>
+  </div>
+  <div class="cl2__rail rail" id="collections-rail" data-collection-grid tabindex="0" aria-label="Collections, scroll horizontally"></div>
+  <div class="rail-progress" aria-hidden="true"><span data-rail-progress="collections-rail"></span></div>
+</section>
+
+<!-- ============ 3. SCROLLING TEXT ============ -->
+<section class="marquee" aria-label="Store highlights">
+  <div class="marquee__track" data-marquee>
+    <span>Made to order for universities</span><i aria-hidden="true">✦</i>
+    <span>Campus artwork on eligible styles</span><i aria-hidden="true">✦</i>
+    <span>Students, clubs &amp; departments</span><i aria-hidden="true">✦</i>
+  </div>
+</section>
+
+<!-- ============ 4. FEATURED COLLECTIONS (pill tabs + product carousel) ============ -->
+<section class="section featured" id="featured" aria-labelledby="featured-title">
+  <div class="rail-head" data-reveal>
+    <div class="rail-head__copy">
+      <p class="eyebrow">The Campus Collection</p>
+      <h2 class="h-display" id="featured-title">Your campus. <em>Your everyday.</em></h2>
+      <div class="ptabs" role="tablist" aria-label="Product collections" data-tabs></div>
+    </div>
+    <div class="rail-nav" data-rail-nav="featured-grid">
+      <button class="round-btn" type="button" data-rail-step="-1" aria-label="Previous products"><svg><use href="#i-left"/></svg></button>
+      <button class="round-btn" type="button" data-rail-step="1" aria-label="Next products"><svg><use href="#i-right"/></svg></button>
+    </div>
+  </div>
+  <div class="prail rail" id="featured-grid" role="tabpanel" aria-live="polite" tabindex="0" data-featured-grid></div>
+  <div class="section-foot section-foot--split" data-reveal>
+    <p class="muted">For the lecture hall, the club room, and everything after.</p>
+    <a class="pill pill--navy" href="collection.html?c=all-apparel">View all <svg><use href="#i-arrow"/></svg></a>
+  </div>
+</section>
+
+<!-- ============ 4b. CAMPAIGN BANNER: Spirit Week / Game Day ============ -->
+<section class="campaign" id="spirit-week" aria-labelledby="campaign-title">
+  <div class="campaign__inner">
+    <div class="campaign__copy" data-reveal>
+      <p class="campaign__eyebrow">Spirit Week</p>
+      <h2 class="campaign__title" id="campaign-title">Game Day <span class="swoosh-word">Gear<svg class="swoosh" viewBox="0 0 220 34" preserveAspectRatio="none" aria-hidden="true"><path d="M4 24c38-11 92-17 150-14 22 1 40 4 60 9" pathLength="1"/><path d="M30 31c46-7 102-9 158-4" pathLength="1"/></svg></span></h2>
+      <p class="campaign__text">Tees, caps, foam fingers, stickers and scarves in your school colors. Everything your section needs for kickoff, made to order for clubs and teams.</p>
+      <div class="campaign__ctas">
+        <a class="pill pill--coral" href="collection.html?c=game-day">Shop all <svg><use href="#i-arrow"/></svg></a>
+        <a class="link-underline link-underline--light" href="#help=contact" data-help="contact">Plan a team order</a>
+      </div>
+    </div>
+    <div class="campaign__art" aria-hidden="true">
+      <div class="campaign__grid" data-campaign-grid></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 6. SHOP THE LOOK ============ -->
+<section class="section look" id="look" aria-labelledby="look-title">
+  <header class="section-head" data-reveal>
+    <p class="eyebrow">Campus edit</p>
+    <h2 class="h-display" id="look-title">Shop the campus look</h2>
+    <p class="section-head__text">Explore the tees and fleece featured in this campus edit.</p>
+  </header>
+  <div class="look__carousel" data-look>
+    <button class="round-btn look__prev" type="button" aria-label="Previous look" data-look-step="-1"><svg><use href="#i-left"/></svg></button>
+    <div class="look__viewport">
+      <div class="look__slide is-active" data-look-slide>
+        <div class="look__image" data-reveal-img>
+          <img src="assets/img/look-walk.webp" alt="Two students with backpacks walking through a leafy campus park" width="1400" height="1750" loading="lazy">
+          <button class="hotspot is-active" type="button" style="--x:36%;--y:66%" data-hotspot="campus-hoodie" aria-label="Campus Pullover Hoodie"><span></span></button>
+          <button class="hotspot" type="button" style="--x:80%;--y:63%" data-hotspot="zip-pack" aria-label="Multi-Pocket Backpack"><span></span></button>
+          <button class="hotspot" type="button" style="--x:9%;--y:59%" data-hotspot="notebook" aria-label="Elastic-Band Notebook"><span></span></button>
+        </div>
+        <div class="look__products" data-look-products></div>
+      </div>
+      <div class="look__slide" data-look-slide hidden>
+        <div class="look__image">
+          <img src="assets/img/look-hoodie.webp" alt="Student in a navy pullover hoodie standing in front of a columned campus building" width="1400" height="1750" loading="lazy">
+          <button class="hotspot is-active" type="button" style="--x:47%;--y:63%" data-hotspot="campus-hoodie" data-color="Navy" aria-label="Campus Pullover Hoodie in Navy"><span></span></button>
+        </div>
+        <div class="look__products" data-look-products></div>
+      </div>
+    </div>
+    <button class="round-btn look__next" type="button" aria-label="Next look" data-look-step="1"><svg><use href="#i-right"/></svg></button>
+  </div>
+  <div class="look__links" data-reveal>
+    <a class="link-underline" href="collection.html?c=t-shirts">Shop T-Shirts</a>
+    <a class="link-underline" href="collection.html?c=fleece">Shop Fleece &amp; Sweatshirts</a>
+  </div>
+</section>
+
+<!-- ============ 7. BEFORE / AFTER: Presentation day or after class ============ -->
+<section class="section fit" id="fit" aria-labelledby="fit-title">
+  <header class="section-head" data-reveal>
+    <p class="eyebrow">Find your perfect fit</p>
+    <h2 class="h-display" id="fit-title">Presentation day <em>or after class</em></h2>
+    <p class="section-head__text">A crisp white polo for the big presentation, a black bomber for everything after. Drag the divider to compare the looks.</p>
+  </header>
+  <div class="compare" data-compare style="--split:50%" data-reveal>
+    <div class="compare__pane compare__pane--after">
+      <img src="assets/img/cmp-bomber.webp" alt="Student in a black bomber jacket over a white tee, outdoors" width="1500" height="1250" loading="lazy">
+    </div>
+    <div class="compare__pane compare__pane--before">
+      <img src="assets/img/cmp-polo.webp" alt="Student in a white polo shirt standing against a pale wall" width="1500" height="1250" loading="lazy">
+    </div>
+    <span class="compare__tag compare__tag--left">Presentation day</span>
+    <span class="compare__tag compare__tag--right">After class</span>
+    <div class="mini mini--left" data-mini="polo">
+      <img src="assets/img/v/p-polo-white-480.webp" alt="" width="480" height="600" loading="lazy" data-mini-img>
+      <div class="mini__body">
+        <a class="mini__name" href="product.html?id=polo">Performance Polo</a>
+        <span class="mini__price">$45.98</span>
+        <div class="mini__sw"><button type="button" class="swatch is-active" style="--c:#f3f2ee" data-mini-sw="White" aria-label="White" aria-pressed="true"></button><button type="button" class="swatch" style="--c:#141414" data-mini-sw="Black" aria-label="Black" aria-pressed="false"></button></div>
+      </div>
+      <button type="button" class="mini__add" data-quick="polo" data-color="White" aria-label="Quick add Performance Polo"><svg><use href="#i-plus"/></svg></button>
+    </div>
+    <div class="mini mini--right" data-mini="bomber">
+      <img src="assets/img/v/p-bomber-black-480.webp" alt="" width="480" height="600" loading="lazy" data-mini-img>
+      <div class="mini__body">
+        <a class="mini__name" href="product.html?id=bomber">Bomber Jacket</a>
+        <span class="mini__price">$45.98</span>
+        <div class="mini__sw"><button type="button" class="swatch is-active" style="--c:#141414" data-mini-sw="Black" aria-label="Black" aria-pressed="true"></button></div>
+      </div>
+      <button type="button" class="mini__add" data-quick="bomber" data-color="Black" aria-label="Quick add Bomber Jacket"><svg><use href="#i-plus"/></svg></button>
+    </div>
+    <div class="compare__handle" aria-hidden="true"><span><svg><use href="#i-left"/></svg><svg><use href="#i-right"/></svg></span><em class="compare__cue">Drag to compare</em></div>
+    <input class="compare__range" type="range" min="0" max="100" value="50" aria-label="Compare presentation day and after-class looks. Use left and right arrow keys." aria-valuetext="50% presentation day">
+  </div>
+  <div class="section-foot" data-reveal><a class="pill pill--navy" href="collection.html?c=all-apparel">Explore apparel <svg><use href="#i-arrow"/></svg></a></div>
+</section>
+
+<!-- ============ 5. IMAGE WITH TEXT OVERLAY ============ -->
+<section class="overlay-banner" aria-labelledby="layers-title">
+  <picture class="overlay-banner__media" data-parallax>
+    <source media="(max-width: 700px)" srcset="assets/img/layers-lawn-m.webp">
+    <img src="assets/img/layers-lawn.webp" alt="Two students in sweaters studying together on a campus lawn with laptops" width="2560" height="1707" loading="lazy">
+  </picture>
+  <div class="overlay-banner__content" data-reveal>
+    <p class="eyebrow">Campus layers</p>
+    <h2 class="h-display h-display--light" id="layers-title">From club fair to <em>late nights at the library.</em></h2>
+    <p>A familiar layer for your changing schedule. Choose your color, find your fit, and add the artwork that brings your group together.</p>
+    <div class="overlay-banner__product">
+      <img src="assets/img/p-hoodie-teal.webp" alt="" width="1000" height="1250" loading="lazy">
+      <div>
+        <small>Your everyday campus layer</small>
+        <strong>Campus Pullover Hoodie</strong>
+        <span>$48.00</span>
+      </div>
+      <button class="btn btn--coral" type="button" data-quick="campus-hoodie" data-color="Teal">Choose color &amp; size</button>
+    </div>
+  </div>
+  <span class="overlay-banner__tag">Between lectures &amp; everything after</span>
+</section>
+
+<!-- ============ 7b. NAMES YOU KNOW: brand marquee ============ -->
+<section class="brands" id="brands" aria-labelledby="brands-title">
+  <div class="brands__head" data-reveal>
+    <h2 class="h-display" id="brands-title">Sample <span class="swoosh-word swoosh-word--coral">names<svg class="swoosh" viewBox="0 0 220 34" preserveAspectRatio="none" aria-hidden="true"><path d="M4 24c38-11 92-17 150-14 22 1 40 4 60 9" pathLength="1"/><path d="M30 31c46-7 102-9 158-4" pathLength="1"/></svg></span></h2>
+    <p class="brands__text">Fictional labels for this demo. None of these is a real brand.</p>
+    <a class="pill pill--coral" href="collection.html?c=all-apparel">Shop the collection <svg><use href="#i-arrow"/></svg></a>
+  </div>
+  <div class="brands__strips">
+    <div class="strip strip--coral"><div class="strip__track" data-loop><span class="strip__item"><span class="strip__word">Fieldloom</span></span><span class="strip__item"><span class="strip__word">Larkstep</span></span><span class="strip__item"><span class="strip__word">Northmill</span></span><span class="strip__item"><span class="strip__word">Ridgewear</span></span><span class="strip__item"><span class="strip__word">Harborcloth</span></span><span class="strip__item is-wide"><span class="strip__word">Summit Thread</span></span><span class="strip__item is-wide"><span class="strip__word">Oak &amp; River</span></span><span class="strip__item"><span class="strip__word">Veldt</span></span><span class="strip__item"><span class="strip__word">Crestcap</span></span><span class="strip__item"><span class="strip__word">Marlow</span></span></div></div>
+    <div class="strip strip--faint" aria-hidden="true"><div class="strip__track strip__track--rev" data-loop><span class="strip__item"><span class="strip__word">Marlow</span></span><span class="strip__item"><span class="strip__word">Crestcap</span></span><span class="strip__item"><span class="strip__word">Veldt</span></span><span class="strip__item is-wide"><span class="strip__word">Oak &amp; River</span></span><span class="strip__item is-wide"><span class="strip__word">Summit Thread</span></span><span class="strip__item"><span class="strip__word">Harborcloth</span></span><span class="strip__item"><span class="strip__word">Ridgewear</span></span><span class="strip__item"><span class="strip__word">Northmill</span></span><span class="strip__item"><span class="strip__word">Larkstep</span></span><span class="strip__item"><span class="strip__word">Fieldloom</span></span></div></div>
+  </div>
+  <p class="brands__note">Sample names only. This is not a real store.</p>
+</section>
+
+<!-- ============ 8. STYLED FOR CAMPUS: shop the look with hotspots + synced list ============ -->
+<section class="section stl" id="styled" aria-labelledby="styled-title">
+  <div class="stl__grid">
+    <div class="stl__media">
+      <div class="stl__frame" data-reveal-img>
+        <div class="stl__parallax" data-parallax-y="-24"><img src="assets/img/stl-park.webp" alt="Student in a grey pullover hoodie sitting cross-legged on a campus ledge, writing in a notebook, with his backpack beside him" width="1800" height="1200" loading="lazy">
+          <button class="hotspot stl__spot" type="button" style="--x:56%;--y:40%" data-stl-spot="0" aria-label="Campus Pullover Hoodie" aria-expanded="false"><span></span></button>
+          <button class="hotspot stl__spot" type="button" style="--x:39%;--y:85%" data-stl-spot="1" aria-label="Multi-Pocket Backpack" aria-expanded="false"><span></span></button>
+          <button class="hotspot stl__spot" type="button" style="--x:62%;--y:63%" data-stl-spot="2" aria-label="Elastic-Band Notebook" aria-expanded="false"><span></span></button>
+          <div class="stl__pops" data-stl-pops></div>
+        </div>
+      </div>
+      <figure class="stl__inset" data-reveal-img data-parallax-y="40"><img src="assets/img/styled-hall.webp" alt="Three students laughing as they walk down a university hallway" width="1600" height="1067" loading="lazy"></figure>
+    </div>
+    <div class="stl__side" data-reveal>
+      <p class="eyebrow">Lookbook · Shop the look</p>
+      <h2 class="h-display" id="styled-title">Styled <em>for campus</em></h2>
+      <p class="stl__text">A hoodie for the courtyard, a notebook for the next big idea and a backpack that carries the whole day. Tap a dot or a piece to see it up close.</p>
+      <ol class="stl__list" data-stl-list></ol>
+      <div class="stl__foot"><span class="stl__total" data-stl-total></span><a class="pill pill--navy" href="collection.html?c=all-apparel">Shop the look <svg><use href="#i-arrow"/></svg></a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 9. TESTIMONIALS (EXAMPLE) ============ -->
+<section class="section testimonials" aria-labelledby="t-title">
+  <header class="section-head" data-reveal>
+    <p class="eyebrow">From campus</p>
+    <h2 class="h-display" id="t-title">Worn across the quad</h2>
+    <p class="example-note">Example quotes for this demo — replace with real customer reviews.</p>
+  </header>
+  <div class="testimonials__slider" data-testimonials>
+    <figure class="testimonial is-active">
+      <blockquote>“We ordered hoodies for the whole robotics club in mixed sizes. Everyone wore them to the club fair the same week.”</blockquote>
+      <figcaption>EXAMPLE · Club president, engineering society</figcaption>
+    </figure>
+    <figure class="testimonial">
+      <blockquote>“The polos looked sharp for our department open house, and the size chart made it easy to order for twenty staff.”</blockquote>
+      <figcaption>EXAMPLE · Department coordinator</figcaption>
+    </figure>
+    <figure class="testimonial">
+      <blockquote>“My cap and tee made it through a whole football season. They still look new.”</blockquote>
+      <figcaption>EXAMPLE · Junior, communications major</figcaption>
+    </figure>
+    <div class="testimonials__dots" role="tablist" aria-label="Choose testimonial"></div>
+  </div>
+</section>
+
+<!-- ============ 10. NEWSLETTER ============ -->
+<section class="newsletter" aria-labelledby="loop-title">
+  <div class="newsletter__media" data-reveal-img><img src="assets/img/newsletter-read.webp" alt="Student reading a book on a campus lawn" width="1600" height="1067" loading="lazy"></div>
+  <div class="newsletter__panel" data-reveal>
+    <p class="eyebrow eyebrow--gold">A little campus news</p>
+    <h2 class="h-display h-display--light" id="loop-title">Stay in <em>the Loop.</em></h2>
+    <p class="newsletter__lede">New campus collections.<br>Fresh styles for your everyday.</p>
+    <div class="newsletter__form-wrap">
+      <h3>Keep in touch.</h3>
+      <p>Leave your email for campus collection updates.</p>
+      <form class="newsletter__form" data-newsletter onsubmit="return false" data-demo-disabled="true">
+        <label for="loop-email">Email address</label>
+        <div class="newsletter__row">
+          <input id="loop-email" type="text" autocomplete="off" placeholder="you@example.com" disabled aria-disabled="true">
+          <button class="btn btn--coral" type="submit" disabled aria-disabled="true">Sign me up</button>
+        </div>
+        <small role="status" class="newsletter__status"></small><p class="swishtag-demo-note" style="margin:8px 0 0;font:600 12px/1.4 Arial,sans-serif;color:#d7dbe2">Demo only. This form does not send anything.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER GROUP: text-with-icons + footer ============ -->
+<section class="icons-row" aria-label="Why order from Campus Store">
+  <div class="icons-row__item" data-reveal><svg><use href="#i-shirt"/></svg><strong>Made to order</strong><span>Printed or stitched for your order</span></div>
+  <div class="icons-row__item" data-reveal><svg><use href="#i-needle"/></svg><strong>Campus artwork</strong><span>Primary logo, icon mark or custom mark</span></div>
+  <div class="icons-row__item" data-reveal><svg><use href="#i-ruler"/></svg><strong>Size charts</strong><span>Check your fit before you order</span></div>
+  <div class="icons-row__item" data-reveal><svg><use href="#i-users"/></svg><strong>Club &amp; department orders</strong><span>Mixed sizes in one order</span></div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="footer__inner">
+    <div class="footer__brand">
+      <a class="logo logo--footer" href="#top"><span class="logo__word">Campus Store</span><span class="logo__sub">University apparel</span></a>
+      <p>Print-on-demand apparel and essentials for university life.</p>
+    </div>
+    <nav class="footer__col" aria-label="Shop">
+      <p class="footer__title">Shop</p>
+      <a href="collection.html?c=all-apparel">Apparel</a>
+      <a href="collection.html?c=backpacks">Backpacks</a>
+      <a href="collection.html?c=drinkware">Drinkware</a>
+      <a href="collection.html?c=notebooks">Notebooks</a>
+    </nav>
+    <nav class="footer__col" aria-label="Order help">
+      <p class="footer__title">Order help</p>
+      <a href="#help=order" data-help="order">How to order</a>
+      <a href="#help=faq" data-help="faq">FAQs</a>
+      <a href="#size-chart" data-size-chart>Size charts</a>
+      <a href="#help=logos" data-help="logos">Logo choices</a>
+      <a href="#help=contact" data-help="contact">University &amp; club orders</a>
+    </nav>
+  </div>
+  <div class="footer__bottom"><span>© 2026 Campus Store · Demo storefront</span><span>Prices in USD · Checkout disabled in this demo</span></div>
+</footer>
+
+<!-- ============ OVERLAYS ============ -->
+<div class="overlay" data-overlay hidden></div>
+
+<aside class="drawer drawer--left" id="menu-drawer" aria-label="Menu" aria-hidden="true" tabindex="-1">
+  <div class="drawer__head"><span class="drawer__title">Menu</span><button class="icon-btn" type="button" data-close aria-label="Close menu"><svg><use href="#i-close"/></svg></button></div>
+  <nav class="drawer__body m-nav" aria-label="Mobile">
+    <details open><summary>Apparel</summary>
+      <a href="collection.html?c=all-apparel">All apparel</a><a href="collection.html?c=t-shirts">T-Shirts</a><a href="collection.html?c=fleece">Fleece &amp; Sweatshirts</a><a href="collection.html?c=hats">Hats</a><a href="collection.html?c=polos">Polos</a><a href="collection.html?c=outerwear">Outerwear &amp; Jackets</a><a href="collection.html?c=dress-shirts">Dress Shirts</a>
+    </details>
+    <a class="m-nav__top" href="collection.html?c=backpacks">Backpacks</a>
+    <a class="m-nav__top" href="collection.html?c=drinkware">Drinkware</a>
+    <a class="m-nav__top" href="collection.html?c=notebooks">Notebooks</a>
+    <details><summary>Order help</summary>
+      <a href="#help=order" data-help="order">How to order</a><a href="#help=faq" data-help="faq">FAQs</a><a href="#size-chart" data-size-chart>Size charts</a><a href="#help=logos" data-help="logos">Logo choices</a><a href="#help=contact" data-help="contact">University &amp; club orders</a>
+    </details>
+    <a class="m-nav__promo" href="collection.html?c=fleece"><img src="assets/img/pixel.gif" data-src="assets/img/v/mega-apparel-900.webp" alt="" loading="lazy" width="1000" height="667"><span>Campus layers</span></a>
+  </nav>
+</aside>
+
+<aside class="drawer drawer--search" id="search-drawer" aria-label="Search" aria-hidden="true" tabindex="-1">
+  <div class="drawer__head"><span class="drawer__title">Search</span><button class="icon-btn" type="button" data-close aria-label="Close search"><svg><use href="#i-close"/></svg></button></div>
+  <div class="drawer__body">
+    <label class="visually-hidden" for="search-input">Search products and collections</label>
+    <input class="search-input" id="search-input" type="search" placeholder="Search for “hoodie”" autocomplete="off">
+    <div class="search-suggest"><p class="mini-title">Popular searches</p><div class="chips"><button type="button" data-q="hoodie">Hoodie</button><button type="button" data-q="polo">Polo</button><button type="button" data-q="cap">Cap</button><button type="button" data-q="tumbler">Tumbler</button></div></div>
+    <div class="search-results" data-search-results aria-live="polite"></div>
+  </div>
+</aside>
+
+<aside class="drawer drawer--cart" id="cart-drawer" aria-label="Cart" aria-hidden="true" tabindex="-1">
+  <div class="drawer__head"><span class="drawer__title">Cart <span data-cart-count-label></span></span><button class="icon-btn" type="button" data-close aria-label="Close cart"><svg><use href="#i-close"/></svg></button></div>
+  <div class="drawer__body cart__body" data-cart-body></div>
+  <div class="drawer__foot cart__foot" data-cart-foot></div>
+</aside>
+
+<aside class="drawer drawer--quick" id="quick-drawer" aria-label="Quick buy" aria-hidden="true" tabindex="-1">
+  <div class="drawer__head"><span class="drawer__title">Quick buy</span><button class="icon-btn" type="button" data-close aria-label="Close quick buy"><svg><use href="#i-close"/></svg></button></div>
+  <div class="drawer__body" data-quick-body></div>
+</aside>
+
+<dialog class="modal" id="size-chart" aria-labelledby="size-title">
+  <div class="modal__head"><h2 id="size-title">Size chart &amp; fit guide</h2><button class="icon-btn" type="button" data-dialog-close aria-label="Close size chart"><svg><use href="#i-close"/></svg></button></div>
+  <p class="muted">Illustrative measurements for this demo. Confirm garment measurements with the supplier before ordering.</p>
+  <table><thead><tr><th scope="col">Size</th><th scope="col">Chest (in)</th><th scope="col">Body length (in)</th></tr></thead><tbody data-size-rows></tbody></table>
+  <p class="muted">Compare these measurements with a garment you already own. Chest refers to body circumference.</p>
+</dialog>
+
+<dialog class="modal" id="help-modal" aria-labelledby="help-title">
+  <div class="modal__head"><h2 id="help-title">Help</h2><button class="icon-btn" type="button" data-dialog-close aria-label="Close"><svg><use href="#i-close"/></svg></button></div>
+  <p data-help-body></p>
+  <p class="muted">Demo storefront: no messages are sent.</p>
+  <button class="btn btn--navy" type="button" data-dialog-close>Continue shopping</button>
+</dialog>
+
+<div class="toast" role="status" aria-live="polite" data-toast></div>
+
+<script src="assets/js/data.js" defer></script>
+<script src="assets/js/theme.js" defer></script>
+<script>document.addEventListener("DOMContentLoaded",function(){var b=document.getElementById("swishtag-demo-bar");if(b)document.body.prepend(b);});</script></body>
+</html>

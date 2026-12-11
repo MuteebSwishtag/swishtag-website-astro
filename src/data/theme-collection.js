@@ -315,6 +315,16 @@ export const themeCollection = {
       "builtFor": "healthcare teams reviewing a homepage for scrubs, lab coats and team uniforms.",
       "description": "Homepage preview only. The Wardline scrubs homepage is included; inner store pages are not part of this demo, and links that would leave the homepage stay on this page.",
       "featured": null
+    },
+    {
+      "slug": "campus",
+      "rank": "28",
+      "code": "CS",
+      "name": "Campus",
+      "industry": "University apparel",
+      "builtFor": "a fictional campus store selling made-to-order apparel for students, clubs and departments.",
+      "description": "A sample campus store. Brand names on the page are fictional, and checkout does not place an order.",
+      "featured": null
     }
   ]
 };
