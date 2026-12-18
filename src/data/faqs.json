@@ -137,6 +137,53 @@
       }
     ]
   },
+  "companyWebsite": {
+    "eyebrow": "Questions before you get started",
+    "title": "A few things people ask first.",
+    "description": "Scope, timing, and what stays yours. We’ll confirm the details on a demo.",
+    "link": {
+      "href": "/book-demo/?service=company-website&intent=preview",
+      "label": "Book a demo"
+    },
+    "items": [
+      {
+        "question": "Do I need to replace my ESP catalog?",
+        "answer": "No. We can link to your existing authorized catalog where supported. Native product search, API integration and licensing are separately scoped. The Business Website includes category showcases, not individual product data entry."
+      },
+      {
+        "question": "Are there any recurring fees?",
+        "answer": "Your Business Website includes the first year of managed hosting, SSL and backups. Hosting renews at $150/year, or is included during active Website SEO. Shopify subscriptions, paid apps and domain fees are separate. SEO is optional."
+      },
+      {
+        "question": "Is ongoing SEO included in the website or store price?",
+        "answer": "No. Both development packages include a one-time SEO foundation. Ongoing SEO is optional: Website SEO or Store SEO."
+      },
+      {
+        "question": "How quickly can you launch my website or store?",
+        "answer": "10 business days for a website and 15 business days for a store, after the deposit, scope approval, required information and account access are complete. Customer approval delays and additional scope can extend the timeline."
+      },
+      {
+        "question": "What information do I need to provide?",
+        "answer": "Your logo, services, contact details, approved business information and authorized images. For stores, supply complete product data, prices, variants, shipping rules and payment account access. We draft content based on your inputs."
+      },
+      {
+        "question": "What if I need more products, pages or changes?",
+        "answer": "Two revision rounds are included. Extra standard pages are $75 each, additional groups of 25 simple product entries are $100 with complete supplied data, and other work is $50/hour or a fixed quote approved in advance. Defects in agreed functionality are corrected without charge."
+      },
+      {
+        "question": "Does the store support complex promotional product pricing?",
+        "answer": "The package covers standard Shopify product sales, quote requests and checkout. Complex quantity pricing, decoration rules, setup charges, live supplier synchronization, custom approval workflows and premium apps require separate scope and pricing."
+      },
+      {
+        "question": "Can you guarantee Google rankings or sales in 90 days?",
+        "answer": "No. We commit to the agreed deliverables, regular reporting and transparent optimization. If we miss an agreed SEO deliverable due to our own failure, we complete it without additional charge. Search and sales outcomes depend on competition, demand and other factors."
+      },
+      {
+        "question": "Will I own my website?",
+        "answer": "Yes. You retain your domain, approved content and portable website assets, subject to applicable third-party licenses. Your Shopify account remains yours. Shared quote, hosting or other managed services may need replacement if you migrate away."
+      }
+    ]
+  },
   "enterprise": {
     "eyebrow": "Frequently asked questions",
     "title": "Shopify multi-store management FAQs: what distributors usually want to know first",

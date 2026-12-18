@@ -1,0 +1,30 @@
+---
+import SharedFaq from '../../../components/layout/SharedFaq.astro';
+import faqs from '../../../data/faqs.json';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { ORG_ID } from '../../../data/site.js';
+import '../../../styles/company-website.css';
+import main from './main.html?raw';
+import close from './close.html?raw';
+
+export const prerender = true;
+
+const title = "Promotional Products Website Design & SEO | Swishtag";
+const description = "Websites for promotional products distributors, screen printers and embroidery shops from $500. A separate store package starts at $1,000. Optional 90-day SEO programs. Keep your existing ESP catalog.";
+const canonical = "https://swishtag.com/solutions/company-website/";
+const robots = "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1";
+const service = {
+  "@type": "Service",
+  "@id": "https://swishtag.com/solutions/company-website/#service",
+  "name": "Company Website",
+  "serviceType": "Promotional products website design",
+  "provider": { "@id": ORG_ID },
+  "url": "https://swishtag.com/solutions/company-website/"
+};
+---
+<BaseLayout title={title} description={description} canonical={canonical} robots={robots} schema={[service]} faq={faqs.companyWebsite} ogImageAlt="Promotional products website design by Swishtag">
+  <div class="company-website" set:html={main} />
+  <SharedFaq {...faqs.companyWebsite} navLabel="FAQs" />
+  <div class="company-website" set:html={close} />
+  <script slot="scripts" is:inline src="/assets/company-website/page.js" defer></script>
+</BaseLayout>

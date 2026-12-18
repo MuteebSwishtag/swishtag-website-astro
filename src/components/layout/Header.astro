@@ -4,6 +4,10 @@ const solutionCtas: Record<string, { label: string; href: string }> = {
     label: 'Book a 15-minute demo',
     href: '/book-demo/',
   },
+  '/solutions/company-website/': {
+    label: 'Book a demo',
+    href: '/book-demo/?service=company-website&intent=preview',
+  },
   '/solutions/shopify-company-store/': {
     label: 'Book a 15-minute demo',
     href: '/book-demo/?service=company-store-launch&intent=launch',
@@ -58,6 +62,16 @@ const headerCta = solutionCtas[normalizedPath] ?? {
 </div>
 <div class="mega-menu__content mega-menu__content--three-solutions">
 <div class="mega-menu__primary-links mega-menu__primary-links--three">
+<a class="mega-link" href="/solutions/company-website/">
+<span aria-hidden="true" class="mega-link__icon mega-link__icon--mint">
+<svg viewBox="0 0 28 28"><rect height="16" rx="2" width="20" x="4" y="6"></rect><path d="M4 10h20M8 14h6"></path></svg>
+</span>
+<span class="mega-link__copy">
+<strong>Company Website</strong>
+<small>A promo website or online store, with optional SEO.</small>
+</span>
+<span aria-hidden="true" class="mega-link__arrow">&nearr;</span>
+</a>
 <a class="mega-link" href="/solutions/shopify-company-store/">
 <span aria-hidden="true" class="mega-link__icon mega-link__icon--lime">
 <svg viewBox="0 0 28 28"><rect height="16" rx="3" width="20" x="4" y="6"></rect><path d="M4 11h20M9 17h4M16 17h3"></path></svg>
@@ -262,7 +276,20 @@ const headerCta = solutionCtas[normalizedPath] ?? {
 </div>
 <nav aria-label="Mobile navigation" class="mobile-nav">
 <a class="mobile-nav__direct" data-mobile-link="" href="/"><span class="mobile-nav__index">01</span><span>Home</span><span aria-hidden="true">&nearr;</span></a>
-<a class="mobile-nav__direct" data-mobile-link="" href="/solutions/"><span class="mobile-nav__index">02</span><span>Solutions</span><span aria-hidden="true">&nearr;</span></a>
+<div class="mobile-nav__group mobile-nav__group--solutions">
+<button aria-expanded="false" class="mobile-nav__toggle" type="button">
+<span class="mobile-nav__index">02</span><span>Solutions</span><span aria-hidden="true">+</span>
+</button>
+<div class="mobile-nav__panel">
+<div>
+<a data-mobile-link="" href="/solutions/company-website/"><strong>Company Website</strong><small>A promo website or online store, with optional SEO.</small></a>
+<a data-mobile-link="" href="/solutions/shopify-company-store/"><strong>Company Store</strong><small>A done for you, branded Shopify company store.</small></a>
+<a data-mobile-link="" href="/solutions/enterprise-shopify-automation/"><strong>Enterprise Company Store Automation</strong><small>Multi-store operations, PunchOut, and approvals.</small></a>
+<a data-mobile-link="" href="/solutions/custom-software-automation/"><strong>Custom Software &amp; Automation</strong><small>Integrations, SaaS, and automation.</small></a>
+<a data-mobile-link="" href="/solutions/punchout-solutions/"><strong>PunchOut Solutions</strong><small>Procurement-connected company stores.</small></a>
+</div>
+</div>
+</div>
 <a class="mobile-nav__direct" data-mobile-link="" href="/platforms/"><span class="mobile-nav__index">03</span><span>Platforms</span><span aria-hidden="true">&nearr;</span></a>
 <a class="mobile-nav__direct" data-mobile-link="" href="/industries/"><span class="mobile-nav__index">04</span><span>Industries</span><span aria-hidden="true">&nearr;</span></a>
 <a class="mobile-nav__direct" data-mobile-link="" href="/insights/"><span class="mobile-nav__index">05</span><span>Insights</span><span aria-hidden="true">&nearr;</span></a>
