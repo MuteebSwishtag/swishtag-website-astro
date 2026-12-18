@@ -1,0 +1,162 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import '../../styles/theme-collection.css';
+import { websiteCollection } from '../../data/website-collection.js';
+
+export const prerender = true;
+
+const title = 'Industry Website Collection | Swishtag';
+const websites = websiteCollection.websites;
+const featured = websites.filter((site) => site.featured);
+const count = websites.length;
+const description = `${count} industry websites for promotional products businesses, each with a live preview.`;
+const canonical = 'https://swishtag.com/websites/';
+const robots = 'noindex, nofollow';
+
+const arrow = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>';
+---
+
+<BaseLayout title={title} description={description} canonical={canonical} robots={robots} pageName="Industry Website Collection" noSchema>
+  <main class="theme-collection">
+    <section class="theme-hero">
+      <div class="page-shell">
+        <p class="eyebrow">Website collection · {websiteCollection.updated}</p>
+        <h1>Swishtag Industry Website Collection</h1>
+        <p class="theme-lede">{count} industry websites for promotional products businesses. Each one is a sample homepage: your client’s name, offer and photography replace the preview, and the page is built as a real website. This page presents the full collection, with a live preview for each.</p>
+        <div class="theme-actions">
+          <a class="btn btn--primary" href="#top-picks">See the featured websites</a>
+          <a class="btn btn--secondary" href="#all-websites">Browse all {count}</a>
+        </div>
+        <ul class="theme-stats">
+          <li><strong>{count}</strong><span>Industry websites</span></li>
+          <li><strong>{count}</strong><span>Industries covered</span></li>
+          <li><strong>{count}</strong><span>Live previews</span></li>
+          <li><strong>2</strong><span>Layouts tuned: desktop and mobile</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="theme-block" id="industries">
+      <div class="page-shell">
+        <p class="eyebrow">Industries covered</p>
+        <h2>One website for each of {count} industries</h2>
+        <ol class="theme-industries">
+          {websites.map((site) => (
+            <li>
+              <a href={`#website-${site.slug}`}>
+                <span>{site.rank}</span>
+                <b>{site.industry}</b>
+                <small>{site.name}</small>
+              </a>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <section class="theme-block" id="top-picks">
+      <div class="page-shell">
+        <p class="eyebrow">Featured</p>
+        <h2>Featured websites</h2>
+        <p class="theme-sub">Five websites to start with. Open any preview to view the live homepage.</p>
+        {featured.map((site) => (
+          <article class="theme-pick" id={`pick-${site.slug}`}>
+            <div class="theme-shot">
+              <div class="theme-frame">
+                <div class="theme-frame__bar" aria-hidden="true"><i></i><i></i><i></i><span>{site.name} · live website preview</span></div>
+                <img src={`/images/websites/${site.slug}.webp`} width="960" height="600" alt={`${site.name} website home page on desktop`} loading="lazy" decoding="async" />
+              </div>
+              <div class="theme-phone">
+                <img src={`/images/websites/${site.slug}-m.webp`} width="234" height="506" alt={`${site.name} website home page on a phone`} loading="lazy" decoding="async" />
+              </div>
+            </div>
+            <div>
+              <p class="theme-kicker">{site.featured.label}</p>
+              <h3>{site.name}</h3>
+              <p class="theme-badge">{site.industry}</p>
+              <p class="theme-built"><b>Built for:</b> {site.builtFor}</p>
+              <p class="theme-pitch">{site.featured.pitch}</p>
+              <ul class="theme-points">
+                {site.featured.points.map((point) => <li>{point}</li>)}
+              </ul>
+              <a class="btn btn--primary" href={site.url} target="_blank" rel="noopener noreferrer">
+                View live preview
+                <span class="theme-sr"> of {site.name}. Opens in a new tab.</span>
+                <Fragment set:html={arrow} />
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="theme-block" id="all-websites">
+      <div class="page-shell">
+        <p class="eyebrow">Full collection</p>
+        <h2>All {count} websites</h2>
+        <p class="theme-sub">The full collection. Each card shows the desktop home page with a phone view, the industry and a link to the live website.</p>
+        <ol class="theme-jump" aria-label="Jump to a website">
+          {websites.map((site) => (
+            <li><a href={`#website-${site.slug}`}><span>{site.rank}</span>{site.name}</a></li>
+          ))}
+        </ol>
+        {websites.map((site) => (
+          <article class="theme-card" id={`website-${site.slug}`}>
+            <div class="theme-shot">
+              <div class="theme-frame">
+                <div class="theme-frame__bar" aria-hidden="true"><i></i><i></i><i></i></div>
+                <img src={`/images/websites/${site.slug}.webp`} width="960" height="600" alt={`${site.name} home page on desktop`} loading="lazy" decoding="async" />
+              </div>
+              <div class="theme-phone">
+                <img src={`/images/websites/${site.slug}-m.webp`} width="234" height="506" alt={`${site.name} home page on a phone`} loading="lazy" decoding="async" />
+              </div>
+            </div>
+            <div>
+              <p class="theme-kicker">{site.rank}</p>
+              <h3>{site.name} <small>#{site.code}</small></h3>
+              <p class="theme-badge">{site.industry}</p>
+              <p class="theme-built"><b>Built for:</b> {site.builtFor}</p>
+              <p>{site.description}</p>
+              <a class="btn btn--secondary" href={site.url} target="_blank" rel="noopener noreferrer">
+                View live preview
+                <span class="theme-sr"> of {site.name}. Opens in a new tab.</span>
+                <Fragment set:html={arrow} />
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="theme-block" id="compare">
+      <div class="page-shell">
+        <p class="eyebrow">At a glance</p>
+        <h2>Comparison table</h2>
+        <p class="theme-sub">Website, industry, who it serves and preview link in one view.</p>
+        <div class="theme-table-wrap">
+          <table class="theme-table">
+            <thead>
+              <tr>
+                <th scope="col">No.</th>
+                <th scope="col">Website</th>
+                <th scope="col">Industry and who it serves</th>
+                <th scope="col">Live preview</th>
+              </tr>
+            </thead>
+            <tbody>
+              {websites.map((site) => (
+                <tr>
+                  <td>{site.rank}</td>
+                  <td>{site.name} <small>#{site.code}</small></td>
+                  <td>{site.industry}. Built for: {site.builtFor}</td>
+                  <td><a href={site.url} target="_blank" rel="noopener noreferrer">Open {site.name} preview</a></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p class="theme-note">Swishtag Industry Website Collection · {websiteCollection.updated}. Previews use sample brands and imagery; names and content are replaced per client.</p>
+      </div>
+    </section>
+  </main>
+</BaseLayout>
