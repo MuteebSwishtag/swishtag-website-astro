@@ -3,3 +3,4 @@
 @media (max-width:900px){.company-website .hero{padding-top:118px}}
 .company-website .lead-form{display:flex;flex-direction:column;align-items:stretch;gap:12px}
 .company-website .lead-form .btn{width:100%}
+.company-website .tg-feature-grid>.tg-feature:only-child{grid-column:1 / -1}
