@@ -511,6 +511,27 @@ button, input { font: inherit; }
   gap: 10px;
 }
 .card-arrow { transition: transform .2s ease; color: var(--brand); font-weight: 800; }
+.insights-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 28px;
+}
+.insights-pagination a {
+  min-width: 42px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 600;
+}
+.insights-pagination a[aria-current="page"] {
+  background: #151a2c;
+  color: #fff;
+  border-color: #151a2c;
+}
 .load-row { text-align: center; margin-top: 56px; }
 .load-row .btn-secondary {
   min-height: 54px;

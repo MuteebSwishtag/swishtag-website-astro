@@ -100,6 +100,11 @@ function getFeaturedImage(post) {
   return normalizeCmsMediaUrl(sizes.large?.source_url || sizes.medium_large?.source_url || sizes.full?.source_url || media?.source_url || '');
 }
 
+function getFeaturedImageAlt(post) {
+  const media = post?._embedded?.['wp:featuredmedia']?.[0];
+  return htmlToText(media?.alt_text || post?.title?.rendered || '');
+}
+
 function getCategory(post) {
   const termGroups = post?._embedded?.['wp:term'] || [];
   const category = termGroups.flat().find(term => term.taxonomy === 'category');
@@ -222,7 +227,7 @@ function createCard(post, index) {
 
   const imageWrap = document.createElement('div');
   imageWrap.className = 'article-image';
-  setImage(imageWrap, getFeaturedImage(post), htmlToText(post?.title?.rendered));
+  setImage(imageWrap, getFeaturedImage(post), getFeaturedImageAlt(post));
 
   const categoryLabel = document.createElement('div');
   categoryLabel.className = 'card-category';
@@ -273,7 +278,7 @@ function renderFeaturedPost(post) {
 
   const category = getCategory(post);
   enableLink(featured, buildPostUrl(post));
-  setImage($('.featured-visual', featured), getFeaturedImage(post), htmlToText(post?.title?.rendered));
+  setImage($('.featured-visual', featured), getFeaturedImage(post), getFeaturedImageAlt(post));
   $('.featured-content .eyebrow', featured).textContent = category.name;
   $('.featured-content h2', featured).textContent = decodeHtml(htmlToText(post?.title?.rendered));
   $('.featured-content p', featured).textContent = getPostExcerpt(post, 210);
@@ -500,12 +505,13 @@ async function loadListingPosts() {
   const loadMore = $('[data-wp-load-more]');
   const filterContainer = $('.category-scroll');
   const searchInput = $('#insight-search');
-  let page = 1;
-  let totalPages = 1;
+  const ssrReady = Boolean(grid.querySelector('a[href^="/"]'));
+  let page = Number(grid.dataset.ssrPage || '1') || 1;
+  let totalPages = Number(grid.dataset.ssrTotalPages || '1') || 1;
   let activeFilter = $('.filter-pill.active')?.dataset.filter || 'all';
   let searchQuery = (searchInput?.value || '').trim();
   let requestId = 0;
-  let canLoadMore = true;
+  let canLoadMore = page < totalPages;
   let abortController;
 
   const renderPage = async append => {
@@ -591,7 +597,11 @@ async function loadListingPosts() {
     try {
       activeFilter = renderCategoryFilters(filterContainer, await getCategories(), activeFilter);
     } catch (error) {}
-    await renderPage(false);
+    if (!ssrReady) await renderPage(false);
+    else {
+      grid.setAttribute('aria-busy', 'false');
+      setLoadMoreState(loadMore, { hidden: !canLoadMore, disabled: false, text: 'Load more insights' });
+    }
     loadMore?.addEventListener('click', async () => {
       if (!canLoadMore) {
         setLoadMoreState(loadMore, { hidden: true, disabled: false });
@@ -618,6 +628,7 @@ async function loadSinglePost() {
   const body = $('.article-body');
   const hero = $('.article-hero-main');
   if (!body || !hero) return;
+  if (body.children.length && $('h1', hero)?.textContent && !$('.insights-state--error')) return;
 
   const params = new URLSearchParams(location.search);
   const isLegacyChecklistPage = location.pathname.includes('/insights/shopify-migration-checklist-2026/');
@@ -683,7 +694,7 @@ async function loadSinglePost() {
     });
   }
 
-  renderFeaturedArticleImage(getFeaturedImage(post), htmlToText(post.title.rendered));
+  renderFeaturedArticleImage(getFeaturedImage(post), getFeaturedImageAlt(post));
 
   const dynamicWrapper = document.createElement('div');
   dynamicWrapper.innerHTML = stripWordPressShortcodes(post.content.rendered);

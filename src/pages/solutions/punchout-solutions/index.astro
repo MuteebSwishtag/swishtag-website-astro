@@ -3,7 +3,7 @@ import BaseLayout from "../../../layouts/BaseLayout.astro";
 import PunchoutPage from "../../../components/PunchoutPage.astro";
 import headHtml from "../../../legacy/punchout-head.html?raw";
 import faqs from "../../../data/faqs.json";
-import { ORG_ID } from "../../../data/site.js";
+import { ORG_ID, breadcrumbNode } from "../../../data/site.js";
 
 export const prerender = true;
 
@@ -26,6 +26,11 @@ const service = {
   "provider": { "@id": ORG_ID },
   "url": "https://swishtag.com/solutions/punchout-solutions/"
 };
+const breadcrumbs = breadcrumbNode([
+  { name: "Home", url: "https://swishtag.com/" },
+  { name: "Solutions", url: "https://swishtag.com/solutions/" },
+  { name: "PunchOut Solutions", url: canonical },
+]);
 
 const punchoutHeadHtml = headHtml
   .replace(/<meta\s+charset="utf-8">\s*/i, "")
@@ -43,7 +48,7 @@ const punchoutHeadHtml = headHtml
   .replace(/^.*(?:site-header|modern-nav|desktop-nav|mega-|mobile-menu|menu-toggle|footer-grid|footer-brand|footer-col|footer-bottom|site-footer).*$/gmi, "");
 ---
 
-<BaseLayout title={title} description={description} canonical={canonical} robots={robots} schema={[service]} faq={faqs.punchout} ogImageAlt="Swishtag rocket illustration for punchout solutions">
+<BaseLayout title={title} description={description} canonical={canonical} robots={robots} schema={[service, breadcrumbs]} faq={faqs.punchout} ogImageAlt="Swishtag rocket illustration for punchout solutions">
   <Fragment slot="head" set:html={punchoutHeadHtml} />
   <style is:global>
     .punchout-page .section-copy a {

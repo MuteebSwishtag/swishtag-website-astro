@@ -95,6 +95,20 @@ export function webPageNode({ path, url, title, description, type = 'WebPage' })
   return node;
 }
 
+export function breadcrumbNode(items) {
+  const list = Array.isArray(items) ? items.filter((item) => item?.name && item?.url) : [];
+  if (!list.length) return null;
+  return {
+    '@type': 'BreadcrumbList',
+    itemListElement: list.map((item, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: item.name,
+      item: item.url,
+    })),
+  };
+}
+
 // FAQPage from a faqs.json entry; only pass the entry the page actually renders.
 export function faqNode(faq, pageUrl) {
   const items = Array.isArray(faq?.items) ? faq.items : [];

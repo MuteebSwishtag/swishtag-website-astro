@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { ORG_ID } from '../data/site.js';
+import { ORG_ID, breadcrumbNode } from '../data/site.js';
 import { loadBlogPost } from '../../integrations/blog-post-cache.mjs';
 
 export const prerender = false;
@@ -27,6 +27,16 @@ const canonical = post?.canonical || `https://swishtag.com/${slug}/`;
 const robots = unavailable ? 'noindex,follow' : 'index,follow';
 const postHeadline = post?.headline || '';
 const postImage = post?.image || '';
+const postImageAlt = post?.imageAlt || postHeadline;
+const ogTitle = post?.ogTitle || title;
+const ogDescription = post?.ogDescription || description;
+const breadcrumbs = postHeadline
+  ? breadcrumbNode([
+      { name: 'Home', url: 'https://swishtag.com/' },
+      { name: 'Insights', url: 'https://swishtag.com/insights/' },
+      { name: postHeadline, url: canonical },
+    ])
+  : null;
 
 const postAuthor = !post?.authorName
   ? null
@@ -50,7 +60,7 @@ const blogPosting = postHeadline && post?.dateGmt
     }
   : null;
 ---
-<BaseLayout title={title} description={description} canonical={canonical} robots={robots} pageName={postHeadline || title} schema={[blogPosting]} ogType="article" ogImage={postImage} ogImageAlt={postHeadline ? `${postHeadline} insight` : 'Featured image for a Swishtag insight'}>
+<BaseLayout title={title} description={description} canonical={canonical} robots={robots} pageName={postHeadline || title} schema={[blogPosting, breadcrumbs]} ogType="article" ogImage={postImage} ogImageAlt={postImageAlt || (postHeadline ? `${postHeadline} insight` : 'Featured image for a Swishtag insight')} ogTitle={ogTitle} ogDescription={ogDescription}>
   <link slot="head" rel="stylesheet" href="/assets/insights.css" />
 
   <div class="progress" aria-hidden="true"></div>
@@ -82,7 +92,7 @@ const blogPosting = postHeadline && post?.dateGmt
 
         <div class="featured-article-image" role="img" aria-label={post.headline}>
           {post.image ? (
-            <img class="featured-article-image__media is-loaded" src={post.image} alt={post.headline} decoding="async" fetchpriority="high" />
+            <img class="featured-article-image__media is-loaded" src={post.image} alt={post.imageAlt || post.headline} decoding="async" fetchpriority="high" />
           ) : (
             <div class="insights-image-placeholder" aria-hidden="true"></div>
           )}

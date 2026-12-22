@@ -1,12 +1,21 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { loadBlogListing } from '../../../integrations/blog-post-cache.mjs';
+
+export const prerender = false;
 
 const title = 'Insights | Swishtag';
 const description = 'Practical thinking on Shopify, company stores, promotional products, integrations, automation and modern commerce systems.';
 const canonical = 'https://swishtag.com/insights/';
 const robots = 'index,follow';
+const page = Math.max(1, Number(Astro.url.searchParams.get('page') || '1') || 1);
+const listing = await loadBlogListing({ page, perPage: 12 });
+const posts = listing.posts || [];
+const featured = page === 1 ? posts[0] : null;
+const totalPages = Math.max(1, listing.totalPages || 1);
+const pageHref = (n) => (n <= 1 ? '/insights/' : `/insights/?page=${n}`);
 ---
-<BaseLayout title={title} description={description} canonical={canonical} robots={robots} ogImageAlt="Swishtag rocket illustration for Swishtag insights">
+<BaseLayout title={title} description={description} canonical={canonical} robots={robots} pageType="CollectionPage" ogImageAlt="Swishtag rocket illustration for Swishtag insights">
   <link slot="head" rel="stylesheet" href="/assets/insights.css" />
 
   <main class="insights-page">
@@ -38,27 +47,63 @@ const robots = 'index,follow';
       </label>
     </section>
 
-    <section class="container insights-container featured-wrap">
-      <a class="featured-card is-loading" data-wp-featured-card data-loading-link aria-disabled="true" tabindex="-1" aria-busy="true">
-        <div class="featured-visual" aria-hidden="true">
-          <div class="insights-image-placeholder insights-image-placeholder--large insights-image-placeholder--loading"></div>
-        </div>
-        <div class="featured-content">
-          <div class="eyebrow">LOADING</div>
-          <h2>Loading featured insight...</h2>
-          <p>Fetching the latest posts.</p>
-          <div class="meta"><span>Please wait</span></div>
-          <span class="text-link">Read insight <span class="arrow">-&gt;</span></span>
-        </div>
-      </a>
-    </section>
+    {featured && (
+      <section class="container insights-container featured-wrap">
+        <a class="featured-card" data-wp-featured-card href={featured.href}>
+          <div class="featured-visual">
+            {featured.image ? (
+              <img src={featured.image} alt={featured.imageAlt || featured.title} loading="eager" decoding="async" />
+            ) : (
+              <div class="insights-image-placeholder insights-image-placeholder--large" aria-hidden="true"></div>
+            )}
+          </div>
+          <div class="featured-content">
+            <div class="eyebrow">{featured.category}</div>
+            <h2>{featured.title}</h2>
+            <p>{featured.excerpt}</p>
+            <div class="meta"><span>{featured.dateLabel}</span><span>{featured.readTime}</span></div>
+            <span class="text-link">Read insight <span class="arrow">-&gt;</span></span>
+          </div>
+        </a>
+      </section>
+    )}
 
     <section class="container insights-container latest-section">
       <div class="section-head"><div><div class="eyebrow">LATEST</div><h2>Latest insights</h2><p>Useful ideas for teams building, moving and automating commerce.</p></div></div>
-      <div class="article-grid" data-wp-posts-grid aria-live="polite" aria-busy="true">
-        <div class="insights-state insights-state--loading">Loading insights...</div>
+      <div class="article-grid" data-wp-posts-grid data-ssr-page={String(page)} data-ssr-total-pages={String(totalPages)} aria-live="polite" aria-busy={posts.length ? 'false' : 'true'}>
+        {posts.length ? posts.map((post) => (
+          <article class="article-card">
+            <a href={post.href}>
+              <div class="article-image">
+                {post.image ? (
+                  <img src={post.image} alt={post.imageAlt || post.title} loading="lazy" />
+                ) : (
+                  <div class="insights-image-placeholder" aria-hidden="true"></div>
+                )}
+              </div>
+              <div class="card-category">{post.category}</div>
+              <h3>{post.title}</h3>
+              <p>{post.excerpt}</p>
+              <div class="card-bottom">
+                <div class="meta"><span>{post.dateLabel}</span><span>{post.readTime}</span></div>
+                <span class="card-arrow" aria-hidden="true">→</span>
+              </div>
+            </a>
+          </article>
+        )) : (
+          <div class="insights-state insights-state--loading">Loading insights...</div>
+        )}
       </div>
-      <div class="load-row"><button class="btn btn-secondary" data-wp-load-more>Load more insights</button></div>
+      {totalPages > 1 && (
+        <nav class="insights-pagination" aria-label="Insights pages">
+          {page > 1 && <a href={pageHref(page - 1)}>Previous</a>}
+          {Array.from({ length: totalPages }, (_, i) => i + 1).map((n) => (
+            <a href={pageHref(n)} aria-current={n === page ? 'page' : undefined}>{n}</a>
+          ))}
+          {page < totalPages && <a href={pageHref(page + 1)}>Next</a>}
+        </nav>
+      )}
+      <div class="load-row"><button class="btn btn-secondary" data-wp-load-more hidden={page >= totalPages}>Load more insights</button></div>
     </section>
 
     <section class="editor-pick">

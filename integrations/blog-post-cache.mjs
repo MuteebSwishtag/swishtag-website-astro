@@ -2,12 +2,18 @@
 // Plain JS. A short timeout and an in-memory cache keep a slow CMS from hanging the page.
 
 const WORDPRESS_POSTS_API = "https://cms.swishtag.com/wp-json/wp/v2/posts";
+const RANK_MATH_HEAD_API = "https://cms.swishtag.com/wp-json/rankmath/v1/getHead";
 const TIMEOUT_MS = 4000;
+const INDEX_TIMEOUT_MS = 8000;
 const HIT_TTL_MS = 5 * 60 * 1000;
 const MISS_TTL_MS = 60 * 1000;
+const INDEX_TTL_MS = 5 * 60 * 1000;
 const SAFE_SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const statusCache = new Map();
 const postCache = new Map();
+const listingCache = new Map();
+let postIndexCache = null;
+let rankMathHeadDisabled = false;
 
 function remember(store, key, value, ttl) {
   store.delete(key);
@@ -61,9 +67,56 @@ export function trimDescription(value, maxLength = 155) {
   return slice.slice(0, maxLength).replace(/\s+\S*$/, "").replace(/[,:;]+$/, "").trim();
 }
 
-function descriptionSource(post) {
+function rankMathField(post, keys) {
+  for (const key of keys) {
+    const value = post?.[key] ?? post?.meta?.[key] ?? post?.rank_math?.[key] ?? post?.rankMath?.[key];
+    if (typeof value === "string" && value.trim()) return value.trim();
+  }
+  return "";
+}
+
+function parseHeadTags(headHtml) {
+  const html = String(headHtml || "");
+  const pick = (pattern) => {
+    const match = html.match(pattern);
+    return match ? decodeEntities(match[1]).trim() : "";
+  };
+  return {
+    title: pick(/<title[^>]*>([\s\S]*?)<\/title>/i),
+    description: pick(/<meta[^>]+name=["']description["'][^>]+content=["']([^"']*)["'][^>]*>/i)
+      || pick(/<meta[^>]+content=["']([^"']*)["'][^>]+name=["']description["'][^>]*>/i),
+    canonical: pick(/<link[^>]+rel=["']canonical["'][^>]+href=["']([^"']+)["'][^>]*>/i)
+      || pick(/<link[^>]+href=["']([^"']+)["'][^>]+rel=["']canonical["'][^>]*>/i),
+    ogTitle: pick(/<meta[^>]+property=["']og:title["'][^>]+content=["']([^"']*)["'][^>]*>/i)
+      || pick(/<meta[^>]+content=["']([^"']*)["'][^>]+property=["']og:title["'][^>]*>/i),
+    ogDescription: pick(/<meta[^>]+property=["']og:description["'][^>]+content=["']([^"']*)["'][^>]*>/i)
+      || pick(/<meta[^>]+content=["']([^"']*)["'][^>]+property=["']og:description["'][^>]*>/i),
+    ogImage: pick(/<meta[^>]+property=["']og:image["'][^>]+content=["']([^"']*)["'][^>]*>/i)
+      || pick(/<meta[^>]+content=["']([^"']*)["'][^>]+property=["']og:image["'][^>]*>/i),
+    ogImageAlt: pick(/<meta[^>]+property=["']og:image:alt["'][^>]+content=["']([^"']*)["'][^>]*>/i)
+      || pick(/<meta[^>]+content=["']([^"']*)["'][^>]+property=["']og:image:alt["'][^>]*>/i),
+  };
+}
+
+function normalizeCanonical(value, publicSlug) {
+  const fallback = `https://swishtag.com/${publicSlug}/`;
+  if (!value) return fallback;
+  try {
+    const url = new URL(value, "https://swishtag.com/");
+    const host = url.hostname.replace(/^www\./, "");
+    if (host === "swishtag.com" || host === "cms.swishtag.com" || host.startsWith("dei.")) {
+      const path = url.pathname.endsWith("/") ? url.pathname : `${url.pathname}/`;
+      return `https://swishtag.com${path === "//" ? "/" : path}`;
+    }
+  } catch {}
+  return fallback;
+}
+
+function descriptionSource(post, seo = {}) {
+  const rankMath = seo.description || rankMathField(post, ["rank_math_description", "rankMathDescription", "description"]);
   const yoast = post?.yoast_head_json?.description || post?.yoast_head_json?.og_description || "";
   const excerpt = stripTags(post?.excerpt?.rendered || "");
+  if (rankMath && !hasShortcodeNoise(rankMath)) return stripTags(rankMath);
   if (yoast && !hasShortcodeNoise(yoast)) return stripTags(yoast);
   if (excerpt.length > 24 && !hasShortcodeNoise(excerpt)) return excerpt;
   return stripTags(post?.content?.rendered || "");
@@ -157,20 +210,53 @@ function readTime(post) {
   return `${minutes} min read`;
 }
 
+function featuredMedia(post) {
+  return post?._embedded?.["wp:featuredmedia"]?.[0] || null;
+}
+
 function featuredImage(post) {
-  const media = post?._embedded?.["wp:featuredmedia"]?.[0];
+  const media = featuredMedia(post);
   const sizes = media?.media_details?.sizes || {};
   return normalizeMediaUrl(sizes.large?.source_url || sizes.medium_large?.source_url || sizes.full?.source_url || media?.source_url || "");
 }
 
-async function fetchJson(url) {
-  const response = await fetch(url, { signal: AbortSignal.timeout(TIMEOUT_MS) });
+function featuredImageAlt(post, fallback = "") {
+  const media = featuredMedia(post);
+  return stripTags(media?.alt_text || media?.title?.rendered || fallback);
+}
+
+async function fetchJson(url, timeout = TIMEOUT_MS) {
+  const response = await fetch(url, { signal: AbortSignal.timeout(timeout) });
   if (!response.ok) {
     const error = new Error(`WordPress returned ${response.status}`);
     error.status = response.status;
     throw error;
   }
   return response.json();
+}
+
+async function fetchRankMathHead(slug) {
+  if (rankMathHeadDisabled) return null;
+  const candidates = [
+    `https://cms.swishtag.com/${slug}/`,
+    `https://swishtag.com/${slug}/`,
+  ];
+  for (const pageUrl of candidates) {
+    try {
+      const url = new URL(RANK_MATH_HEAD_API);
+      url.searchParams.set("url", pageUrl);
+      const payload = await fetchJson(url);
+      const head = payload?.head || payload?.data?.head || "";
+      if (payload?.success === false || !head) continue;
+      return parseHeadTags(head);
+    } catch (error) {
+      if (error?.status === 404) {
+        rankMathHeadDisabled = true;
+        return null;
+      }
+    }
+  }
+  return null;
 }
 
 async function fetchPostRecord(slug, fields) {
@@ -212,19 +298,25 @@ export async function blogSlugStatus(slug) {
   }
 }
 
-function preparePost(post, publicSlug) {
+function preparePost(post, publicSlug, seo = null) {
   const headline = stripTags(post?.title?.rendered);
-  const source = descriptionSource(post);
+  const source = descriptionSource(post, seo || {});
   const html = sanitizeArticleHtml(post?.content?.rendered || "");
   const authorName = stripTags(post?._embedded?.author?.[0]?.name || "");
+  const seoTitle = stripTags(seo?.title || rankMathField(post, ["rank_math_title", "rankMathTitle"]));
+  const imageAlt = stripTags(seo?.ogImageAlt || featuredImageAlt(post, headline));
+  const canonical = normalizeCanonical(seo?.canonical || rankMathField(post, ["rank_math_canonical_url", "canonical"]), publicSlug);
   return {
     slug: publicSlug,
     headline,
-    title: headline ? `${headline} | Swishtag` : "Insight | Swishtag",
+    title: seoTitle || (headline ? `${headline} | Swishtag` : "Insight | Swishtag"),
     description: trimDescription(source, 155),
-    dek: trimDescription(source, 220),
-    canonical: `https://swishtag.com/${publicSlug}/`,
-    image: featuredImage(post),
+    dek: trimDescription(stripTags(post?.excerpt?.rendered || "") || source, 220),
+    canonical,
+    image: normalizeMediaUrl(seo?.ogImage) || featuredImage(post),
+    imageAlt: imageAlt || headline,
+    ogTitle: stripTags(seo?.ogTitle || seoTitle || headline),
+    ogDescription: trimDescription(seo?.ogDescription || source, 155),
     html,
     headings: headingList(html),
     category: categoryName(post),
@@ -233,7 +325,89 @@ function preparePost(post, publicSlug) {
     dateGmt: /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}$/.test(post?.date_gmt || "") ? `${post.date_gmt}Z` : null,
     modifiedGmt: /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}$/.test(post?.modified_gmt || "") ? `${post.modified_gmt}Z` : null,
     authorName,
+    rankMathAvailable: Boolean(seo?.title || seo?.description),
   };
+}
+
+function listingCard(post) {
+  const headline = stripTags(post?.title?.rendered);
+  const excerpt = trimDescription(descriptionSource(post), 185);
+  return {
+    slug: post.slug,
+    href: `/${post.slug}/`,
+    title: headline,
+    excerpt,
+    image: featuredImage(post),
+    imageAlt: featuredImageAlt(post, headline),
+    category: categoryName(post),
+    dateLabel: formatDate(post?.date_gmt ? `${post.date_gmt}Z` : post?.date),
+    dateLabelLong: formatDate(post?.date_gmt ? `${post.date_gmt}Z` : post?.date),
+    readTime: readTime(post),
+  };
+}
+
+export async function loadPublishedPostIndex() {
+  if (postIndexCache && postIndexCache.expires > Date.now()) return postIndexCache.posts;
+  const posts = [];
+  let page = 1;
+  let totalPages = 1;
+  do {
+    const url = new URL(WORDPRESS_POSTS_API);
+    url.searchParams.set("per_page", "100");
+    url.searchParams.set("page", String(page));
+    url.searchParams.set("status", "publish");
+    url.searchParams.set("_fields", "slug,modified_gmt,date_gmt,status");
+    const response = await fetch(url, { signal: AbortSignal.timeout(INDEX_TIMEOUT_MS) });
+    if (!response.ok) throw new Error(`WordPress returned ${response.status}`);
+    const batch = await response.json();
+    totalPages = Number(response.headers.get("X-WP-TotalPages") || page);
+    for (const post of Array.isArray(batch) ? batch : []) {
+      if (!post?.slug || !SAFE_SLUG.test(post.slug)) continue;
+      posts.push({
+        slug: post.slug,
+        dateGmt: post.date_gmt ? `${post.date_gmt}Z` : null,
+        modifiedGmt: post.modified_gmt ? `${post.modified_gmt}Z` : null,
+      });
+    }
+    page += 1;
+  } while (page <= totalPages);
+  postIndexCache = { expires: Date.now() + INDEX_TTL_MS, posts };
+  return posts;
+}
+
+export async function loadBlogListing({ page = 1, perPage = 12 } = {}) {
+  const safePage = Math.max(1, Number(page) || 1);
+  const key = `${safePage}:${perPage}`;
+  const cached = read(listingCache, key);
+  if (cached) return cached;
+  try {
+    const url = new URL(WORDPRESS_POSTS_API);
+    url.searchParams.set("per_page", String(perPage));
+    url.searchParams.set("page", String(safePage));
+    url.searchParams.set("orderby", "date");
+    url.searchParams.set("order", "desc");
+    url.searchParams.set("_embed", "author,wp:featuredmedia,wp:term");
+    const response = await fetch(url, { signal: AbortSignal.timeout(INDEX_TIMEOUT_MS) });
+    if (!response.ok) {
+      if (response.status === 400 && safePage > 1) {
+        const empty = { status: 200, posts: [], totalPages: safePage - 1, page: safePage };
+        remember(listingCache, key, empty, MISS_TTL_MS);
+        return empty;
+      }
+      throw new Error(`WordPress returned ${response.status}`);
+    }
+    const records = await response.json();
+    const value = {
+      status: 200,
+      posts: (Array.isArray(records) ? records : []).map(listingCard),
+      totalPages: Number(response.headers.get("X-WP-TotalPages") || safePage),
+      page: safePage,
+    };
+    remember(listingCache, key, value, HIT_TTL_MS);
+    return value;
+  } catch {
+    return { status: 503, posts: [], totalPages: 1, page: safePage };
+  }
 }
 
 export async function loadBlogPost(slug) {
@@ -246,7 +420,8 @@ export async function loadBlogPost(slug) {
     for (const candidate of candidates) {
       const record = await fetchPostRecord(candidate);
       if (record) {
-        const value = { status: 200, post: preparePost(record, key) };
+        const seo = await fetchRankMathHead(candidate);
+        const value = { status: 200, post: preparePost(record, key, seo) };
         remember(postCache, key, value, HIT_TTL_MS);
         remember(statusCache, key, 200, HIT_TTL_MS);
         return value;

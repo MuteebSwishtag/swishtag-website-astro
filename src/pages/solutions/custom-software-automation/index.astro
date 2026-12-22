@@ -2,7 +2,7 @@
 import SharedFaq from '../../../components/layout/SharedFaq.astro';
 import faqs from '../../../data/faqs.json';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
-import { ORG_ID } from '../../../data/site.js';
+import { ORG_ID, breadcrumbNode } from '../../../data/site.js';
 
 export const prerender = true;
 
@@ -25,13 +25,18 @@ const service = {
   "provider": { "@id": ORG_ID },
   "url": "https://swishtag.com/solutions/custom-software-automation/"
 };
+const breadcrumbs = breadcrumbNode([
+  { name: "Home", url: "https://swishtag.com/" },
+  { name: "Solutions", url: "https://swishtag.com/solutions/" },
+  { name: "Custom Software & Automation", url: canonical },
+]);
 const formSubmissionMode = (import.meta.env.PUBLIC_FORM_SUBMISSION_MODE ?? "direct").toLowerCase();
 const directFormEndpoint = import.meta.env.PUBLIC_DIRECT_FORM_ENDPOINT ?? "/api/forms/submit";
 const wordpressFormEndpoint = import.meta.env.PUBLIC_WORDPRESS_FORM_ENDPOINT ?? "https://cms.swishtag.com/wp-json/astro-form/v1/submit";
 const formEndpoint = formSubmissionMode === "wordpress" ? wordpressFormEndpoint : directFormEndpoint;
 const formToken = formSubmissionMode === "wordpress" ? (import.meta.env.PUBLIC_ASTRO_FORM_TOKEN ?? "") : "";
 ---
-<BaseLayout title={title} description={description} canonical={canonical} robots={robots} schema={[service]} faq={faqs.customSoftware} ogImageAlt="Swishtag rocket illustration for custom software development services">
+<BaseLayout title={title} description={description} canonical={canonical} robots={robots} schema={[service, breadcrumbs]} faq={faqs.customSoftware} ogImageAlt="Swishtag rocket illustration for custom software development services">
   <style slot="head" is:inline>
   :root{
     --lime:#C2FF02;
