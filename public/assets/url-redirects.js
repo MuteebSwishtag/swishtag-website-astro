@@ -3,6 +3,7 @@
     "/contact-us/": "/book-demo/",
     "/solutions/book-demo/": "/book-demo/",
     "/solutions/solutions/": "/solutions/",
+    "/privacy/": "/privacy-policy/",
     "/services/": "/solutions/custom-software-automation/",
     "/shopify-company-store/": "/solutions/shopify-company-store/",
     "/enterprise-shopify-automation/": "/solutions/enterprise-shopify-automation/",
