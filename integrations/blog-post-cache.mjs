@@ -8,12 +8,13 @@ const INDEX_TIMEOUT_MS = 8000;
 const HIT_TTL_MS = 5 * 60 * 1000;
 const MISS_TTL_MS = 60 * 1000;
 const INDEX_TTL_MS = 5 * 60 * 1000;
+const RANK_MATH_RETRY_MS = 5 * 60 * 1000;
 const SAFE_SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const statusCache = new Map();
 const postCache = new Map();
 const listingCache = new Map();
 let postIndexCache = null;
-let rankMathHeadDisabled = false;
+let rankMathHeadDisabledUntil = 0;
 
 function remember(store, key, value, ttl) {
   store.delete(key);
@@ -236,7 +237,7 @@ async function fetchJson(url, timeout = TIMEOUT_MS) {
 }
 
 async function fetchRankMathHead(slug) {
-  if (rankMathHeadDisabled) return null;
+  if (Date.now() < rankMathHeadDisabledUntil) return null;
   const candidates = [
     `https://cms.swishtag.com/${slug}/`,
     `https://swishtag.com/${slug}/`,
@@ -251,7 +252,7 @@ async function fetchRankMathHead(slug) {
       return parseHeadTags(head);
     } catch (error) {
       if (error?.status === 404) {
-        rankMathHeadDisabled = true;
+        rankMathHeadDisabledUntil = Date.now() + RANK_MATH_RETRY_MS;
         return null;
       }
     }
